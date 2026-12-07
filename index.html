@@ -1,12 +1,839 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>K-Pixel Lab — UNO Custom</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Pixel Lab — UNO Custom</title>
+  <style>
+    :root {
+      --bg-base: #0d0e12;
+      --bg-surface: #151821;
+      --bg-elevated: #1d212e;
+      --accent: #ff6b00;
+      --accent-hover: #ff8229;
+      --text-main: #f4f6fb;
+      --text-muted: #9aa2b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --c-red: #e53935;
+      --c-blue: #1e88e5;
+      --c-green: #2e7d32;
+      --c-yellow: #f9a825;
+      --c-wild: #2a2f3d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, sans-serif; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.65) 1.25px, transparent 1.25px);
+      background-size: 8px 8px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(21, 24, 33, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #0d0e12;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(255, 107, 0, 0.5); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0e12;
+      border: none;
+      font-weight: 800;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      padding: 20px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .board {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.45) 1px, transparent 1px);
+      background-size: 6px 6px;
+      pointer-events: none;
+    }
+
+    .opponents {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .player-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-pill.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.25);
+    }
+
+    .center-table {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .status-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      min-width: 190px;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .stack-alert {
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .card {
+      width: 82px;
+      height: 122px;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      position: relative;
+    }
+
+    .card[data-color="red"] { background: var(--c-red); }
+    .card[data-color="blue"] { background: var(--c-blue); }
+    .card[data-color="green"] { background: var(--c-green); }
+    .card[data-color="yellow"] { background: var(--c-yellow); color: #121318; }
+    .card[data-color="wild"] { background: linear-gradient(135deg, #1b1e29, #343a4e); border-color: var(--accent); }
+
+    .card.playable:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 22px rgba(255, 107, 0, 0.35);
+    }
+
+    .card.unplayable {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .card-center {
+      align-self: center;
+      font-size: 20px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .card-sub {
+      font-size: 10px;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .hand-area {
+      z-index: 1;
+    }
+
+    .hand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hand-cards {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .log {
+      flex: 1;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow-y: auto;
+      max-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    select, input {
+      background: var(--bg-base);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .color-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">K-PIXEL LAB</span>
+      <span>UNO CUSTOM</span>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn" id="btnOpenOptions">Opções e Regras</button>
+      <button class="btn btn-primary" id="btnRestart">Nova Partida</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board">
+      <div class="opponents" id="opponents"></div>
+
+      <div class="center-table">
+        <button class="btn btn-primary" id="btnDraw">Comprar Carta</button>
+
+        <div id="discardPile"></div>
+
+        <div class="status-box">
+          <div>Turno: <strong id="turnLabel">-</strong></div>
+          <div style="margin-top:6px;">
+            Cor ativa: <span class="color-dot" id="activeColorDot"></span><strong id="activeColorLabel">-</strong>
+          </div>
+          <div class="stack-alert" id="stackLabel"></div>
+        </div>
+      </div>
+
+      <div class="hand-area">
+        <div class="hand-header">
+          <div>
+            <strong>Sua Mão</strong> (<span id="handCount">0</span> cartas)
+          </div>
+          <button class="btn btn-primary" id="btnUno">UNO!</button>
+        </div>
+        <div class="hand-cards" id="playerHand"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <strong>Log da Partida</strong>
+      <div class="log" id="gameLog"></div>
+    </aside>
+  </main>
+
+  <!-- Modal de Opções e Regras Alternativas -->
+  <div class="modal-backdrop" id="optionsModal">
+    <div class="modal">
+      <h3>Opções e Regras Alternativas</h3>
+
+      <div class="option-row">
+        <span>Empilhar <strong>+2</strong> em cima de <strong>+2</strong></span>
+        <input type="checkbox" id="optStack2on2" checked />
+      </div>
+
+      <div class="option-row">
+        <span>Empilhar <strong>+4</strong> em cima de <strong>+4</strong></span>
+        <input type="checkbox" id="optStack4on4" checked />
+      </div>
+
+      <div class="option-row">
+        <span>Empilhar <strong>+2</strong> em cima de <strong>+4</strong></span>
+        <input type="checkbox" id="optStack2on4" checked />
+      </div>
+
+      <div class="option-row">
+        <span>Empilhar <strong>+4</strong> em cima de <strong>+2</strong></span>
+        <input type="checkbox" id="optStack4on2" checked />
+      </div>
+
+      <div class="option-row">
+        <span>Mudar função de <strong>Reverse</strong> para:</span>
+        <select id="optReverseRole">
+          <option value="reverse">Inverter Sentido (Padrão)</option>
+          <option value="draw2">Comprar +2 e Pular</option>
+          <option value="skip">Pular Próximo</option>
+        </select>
+      </div>
+
+      <hr style="border-color: var(--border-subtle);" />
+      <h4>Criar Carta Customizada</h4>
+
+      <div class="option-row" style="flex-wrap:wrap;">
+        <input type="text" id="customName" placeholder="Nome (ex: Tsunami)" style="flex:1; min-width:140px;" />
+        <select id="customColor">
+          <option value="wild">Coringa (Qualquer Cor)</option>
+          <option value="red">Vermelho</option>
+          <option value="blue">Azul</option>
+          <option value="green">Verde</option>
+          <option value="yellow">Amarelo</option>
+        </select>
+        <select id="customEffect">
+          <option value="draw3">Próximo compra +3</option>
+          <option value="all_draw1">Outros compram +1</option>
+          <option value="skip_all">Pula todos (joga de novo)</option>
+        </select>
+        <input type="number" id="customCopies" value="2" min="1" max="6" style="width:68px;" />
+        <button class="btn" id="btnAddCustomCard">Adicionar</button>
+      </div>
+      <div id="customCardsPreview" style="font-size:12px; color:var(--text-muted);"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+        <button class="btn" id="btnCloseOptions">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveRules">Salvar e Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Escolher Cor -->
+  <div class="modal-backdrop" id="colorModal">
+    <div class="modal" style="max-width:360px;">
+      <h3>Escolha a Cor Ativa</h3>
+      <div class="color-choices">
+        <button class="btn" style="background:var(--c-red); color:#fff;" data-pick="red">Vermelho</button>
+        <button class="btn" style="background:var(--c-blue); color:#fff;" data-pick="blue">Azul</button>
+        <button class="btn" style="background:var(--c-green); color:#fff;" data-pick="green">Verde</button>
+        <button class="btn" style="background:var(--c-yellow); color:#121318;" data-pick="yellow">Amarelo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = ["red", "blue", "green", "yellow"];
+    const COLOR_LABELS = { red: "Vermelho", blue: "Azul", green: "Verde", yellow: "Amarelo", wild: "Coringa" };
+
+    let rules = {
+      stack2on2: true,
+      stack4on4: true,
+      stack2on4: true,
+      stack4on2: true,
+      reverseRole: "reverse",
+      customCards: []
+    };
+
+    let draftCustomCards = [];
+    let state = null;
+    let pendingWildCard = null;
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 9);
+    }
+
+    function logMsg(msg) {
+      const el = document.getElementById("gameLog");
+      const item = document.createElement("div");
+      item.textContent = "• " + msg;
+      el.prepend(item);
+    }
+
+    function buildDeck() {
+      const deck = [];
+      for (const color of COLORS) {
+        deck.push({ id: uid(), color, type: "number", value: "0", label: "0" });
+        for (const n of ["1","2","3","4","5","6","7","8","9"]) {
+          deck.push({ id: uid(), color, type: "number", value: n, label: n });
+          deck.push({ id: uid(), color, type: "number", value: n, label: n });
+        }
+        for (const act of ["skip", "reverse", "draw2"]) {
+          for (let i = 0; i < 2; i++) {
+            const labelMap = { skip: "BLOQ", reverse: "REV", draw2: "+2" };
+            deck.push({ id: uid(), color, type: "action", value: act, label: labelMap[act] });
+          }
+        }
+      }
+      for (let i = 0; i < 4; i++) {
+        deck.push({ id: uid(), color: "wild", type: "wild", value: "wild", label: "COR" });
+        deck.push({ id: uid(), color: "wild", type: "wild", value: "wild_draw4", label: "+4" });
+      }
+      for (const cc of rules.customCards) {
+        for (let i = 0; i < cc.copies; i++) {
+          deck.push({
+            id: uid(),
+            color: cc.color,
+            type: "custom",
+            value: cc.effect,
+            label: cc.name
+          });
+        }
+      }
+      return shuffle(deck);
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function drawFromDeck(count) {
+      const drawn = [];
+      for (let i = 0; i < count; i++) {
+        if (state.deck.length === 0) {
+          if (state.discard.length <= 1) break;
+          const top = state.discard.pop();
+          state.deck = shuffle(state.discard);
+          state.discard = [top];
+        }
+        drawn.push(state.deck.pop());
+      }
+      return drawn;
+    }
+
+    function initGame() {
+      document.getElementById("gameLog").innerHTML = "";
+      const deck = buildDeck();
+      const players = [
+        { id: "p0", name: "Você", isBot: false, hand: [], saidUno: false },
+        { id: "p1", name: "Bot Alpha", isBot: true, hand: [], saidUno: false },
+        { id: "p2", name: "Bot Beta", isBot: true, hand: [], saidUno: false }
+      ];
+
+      for (const p of players) {
+        p.hand = drawFromDeck(7);
+      }
+
+      let firstCard = deck.pop();
+      while (firstCard.color === "wild") {
+        deck.unshift(firstCard);
+        firstCard = deck.pop();
+      }
+
+      state = {
+        players,
+        turnIndex: 0,
+        direction: 1,
+        deck,
+        discard: [firstCard],
+        activeColor: firstCard.color,
+        pendingDraw: 0,
+        pendingDrawSource: null, // "draw2" | "wild_draw4"
+        winner: null
+      };
+
+      logMsg("Partida iniciada! Carta inicial: " + firstCard.label + " (" + COLOR_LABELS[firstCard.color] + ")");
+      render();
+    }
+
+    function effectiveValue(card) {
+      if (card.value === "reverse") return rules.reverseRole;
+      return card.value;
+    }
+
+    function canPlayCard(card) {
+      if (!state || state.winner) return false;
+      const top = state.discard[state.discard.length - 1];
+      const topEff = effectiveValue(top);
+      const cardEff = effectiveValue(card);
+
+      // Se há pilha de compra pendente, só permite empilhar conforme regras
+      if (state.pendingDraw > 0) {
+        if (state.pendingDrawSource === "draw2") {
+          if (cardEff === "draw2" && rules.stack2on2) return true;
+          if (cardEff === "wild_draw4" && rules.stack4on2) return true;
+          return false;
+        }
+        if (state.pendingDrawSource === "wild_draw4") {
+          if (cardEff === "wild_draw4" && rules.stack4on4) return true;
+          if (cardEff === "draw2" && rules.stack2on4) return true;
+          return false;
+        }
+      }
+
+      if (card.color === "wild") return true;
+      if (card.color === state.activeColor) return true;
+      if (cardEff === topEff && card.type !== "custom") return true;
+      if (card.type === "custom" && card.label === top.label) return true;
+      return false;
+    }
+
+    function nextIndex(steps = 1) {
+      const n = state.players.length;
+      return (((state.turnIndex + steps * state.direction) % n) + n) % n;
+    }
+
+    function playCard(playerIndex, cardId, chosenColor = null) {
+      const player = state.players[playerIndex];
+      const idx = player.hand.findIndex(c => c.id === cardId);
+      if (idx === -1) return;
+
+      const [card] = player.hand.splice(idx, 1);
+      state.discard.push(card);
+
+      if (player.hand.length !== 1) player.saidUno = false;
+      if (player.hand.length === 0) {
+        state.winner = player.name;
+        logMsg(`${player.name} venceu a partida!`);
+        render();
+        return;
+      }
+
+      const eff = effectiveValue(card);
+      state.activeColor = card.color === "wild" ? (chosenColor || "red") : card.color;
+      logMsg(`${player.name} jogou [${card.label}] (${COLOR_LABELS[state.activeColor]})`);
+
+      let advanceSteps = 1;
+
+      if (eff === "draw2") {
+        state.pendingDraw += 2;
+        state.pendingDrawSource = "draw2";
+      } else if (eff === "wild_draw4") {
+        state.pendingDraw += 4;
+        state.pendingDrawSource = "wild_draw4";
+      } else if (eff === "skip") {
+        advanceSteps = 2;
+        logMsg("Próximo jogador foi pulado!");
+      } else if (eff === "reverse") {
+        if (state.players.length === 2) {
+          advanceSteps = 2;
+        } else {
+          state.direction *= -1;
+          logMsg("Sentido do jogo invertido!");
+        }
+      } else if (card.type === "custom") {
+        if (card.value === "draw3") {
+          const target = state.players[nextIndex(1)];
+          target.hand.push(...drawFromDeck(3));
+          advanceSteps = 2;
+          logMsg(`${target.name} comprou +3 cartas por [${card.label}]!`);
+        } else if (card.value === "all_draw1") {
+          state.players.forEach((p, i) => {
+            if (i !== playerIndex) p.hand.push(...drawFromDeck(1));
+          });
+          logMsg(`Todos os outros compraram +1 carta por [${card.label}]!`);
+        } else if (card.value === "skip_all") {
+          advanceSteps = 0;
+          logMsg(`${player.name} pulou todos e joga novamente!`);
+        }
+      }
+
+      state.turnIndex = nextIndex(advanceSteps);
+      render();
+      maybeBotTurn();
+    }
+
+    function handlePlayerCardClick(card) {
+      if (state.turnIndex !== 0 || state.winner) return;
+      if (!canPlayCard(card)) return;
+
+      if (card.color === "wild") {
+        pendingWildCard = card;
+        document.getElementById("colorModal").classList.add("open");
+      } else {
+        playCard(0, card.id, card.color);
+      }
+    }
+
+    function handleDrawAction(playerIndex) {
+      if (state.winner) return;
+      const player = state.players[playerIndex];
+
+      if (state.pendingDraw > 0) {
+        const drawn = drawFromDeck(state.pendingDraw);
+        player.hand.push(...drawn);
+        logMsg(`${player.name} absorveu a pilha e comprou +${state.pendingDraw} cartas!`);
+        state.pendingDraw = 0;
+        state.pendingDrawSource = null;
+        state.turnIndex = nextIndex(1);
+      } else {
+        const [drawn] = drawFromDeck(1);
+        if (drawn) {
+          player.hand.push(drawn);
+          logMsg(`${player.name} comprou 1 carta.`);
+        }
+        state.turnIndex = nextIndex(1);
+      }
+
+      render();
+      maybeBotTurn();
+    }
+
+    function maybeBotTurn() {
+      if (!state || state.winner) return;
+      const current = state.players[state.turnIndex];
+      if (!current.isBot) return;
+
+      setTimeout(() => {
+        if (state.winner || state.turnIndex === 0) return;
+        const playable = current.hand.find(c => canPlayCard(c));
+        if (playable) {
+          const pickColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+          playCard(state.turnIndex, playable.id, pickColor);
+        } else {
+          handleDrawAction(state.turnIndex);
+        }
+      }, 650);
+    }
+
+    function render() {
+      const oppEl = document.getElementById("opponents");
+      oppEl.innerHTML = "";
+      state.players.slice(1).forEach((p, idx) => {
+        const realIdx = idx + 1;
+        const div = document.createElement("div");
+        div.className = "player-pill" + (state.turnIndex === realIdx ? " active" : "");
+        div.innerHTML = `<strong>${p.name}</strong><span>${p.hand.length} cartas</span>${p.hand.length === 1 ? '<span class="brand-badge">UNO</span>' : ""}`;
+        oppEl.appendChild(div);
+      });
+
+      const top = state.discard[state.discard.length - 1];
+      document.getElementById("discardPile").innerHTML = `
+        <div class="card" data-color="${state.activeColor}">
+          <div class="card-sub">${COLOR_LABELS[state.activeColor]}</div>
+          <div class="card-center">${top.label}</div>
+          <div class="card-sub">TOPO</div>
+        </div>
+      `;
+
+      const currentPlayer = state.players[state.turnIndex];
+      document.getElementById("turnLabel").textContent = state.winner ? `Vencedor: ${state.winner}` : currentPlayer.name;
+      document.getElementById("activeColorLabel").textContent = COLOR_LABELS[state.activeColor];
+      document.getElementById("activeColorDot").style.background = `var(--c-${state.activeColor})`;
+
+      const stackEl = document.getElementById("stackLabel");
+      stackEl.textContent = state.pendingDraw > 0 ? `Compra acumulada: +${state.pendingDraw}` : "";
+
+      const me = state.players[0];
+      document.getElementById("handCount").textContent = me.hand.length;
+      document.getElementById("btnDraw").disabled = state.turnIndex !== 0 || !!state.winner;
+
+      const handEl = document.getElementById("playerHand");
+      handEl.innerHTML = "";
+      me.hand.forEach(card => {
+        const playable = state.turnIndex === 0 && canPlayCard(card);
+        const cardDiv = document.createElement("div");
+        cardDiv.className = `card ${playable ? "playable" : "unplayable"}`;
+        cardDiv.dataset.color = card.color;
+        cardDiv.innerHTML = `
+          <div class="card-sub">${COLOR_LABELS[card.color]}</div>
+          <div class="card-center">${card.label}</div>
+          <div class="card-sub">${card.type === "custom" ? "CUSTOM" : "UNO"}</div>
+        `;
+        cardDiv.addEventListener("click", () => handlePlayerCardClick(card));
+        handEl.appendChild(cardDiv);
+      });
+    }
+
+    // Eventos da UI
+    document.getElementById("btnDraw").addEventListener("click", () => handleDrawAction(0));
+    document.getElementById("btnRestart").addEventListener("click", initGame);
+    document.getElementById("btnUno").addEventListener("click", () => {
+      state.players[0].saidUno = true;
+      logMsg("Você gritou UNO!");
+    });
+
+    document.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const color = btn.dataset.pick;
+        document.getElementById("colorModal").classList.remove("open");
+        if (pendingWildCard) {
+          const card = pendingWildCard;
+          pendingWildCard = null;
+          playCard(0, card.id, color);
+        }
+      });
+    });
+
+    document.getElementById("btnOpenOptions").addEventListener("click", () => {
+      document.getElementById("optStack2on2").checked = rules.stack2on2;
+      document.getElementById("optStack4on4").checked = rules.stack4on4;
+      document.getElementById("optStack2on4").checked = rules.stack2on4;
+      document.getElementById("optStack4on2").checked = rules.stack4on2;
+      document.getElementById("optReverseRole").value = rules.reverseRole;
+      draftCustomCards = [...rules.customCards];
+      renderCustomPreview();
+      document.getElementById("optionsModal").classList.add("open");
+    });
+
+    document.getElementById("btnCloseOptions").addEventListener("click", () => {
+      document.getElementById("optionsModal").classList.remove("open");
+    });
+
+    function renderCustomPreview() {
+      const el = document.getElementById("customCardsPreview");
+      if (!draftCustomCards.length) {
+        el.textContent = "Nenhuma carta customizada adicionada.";
+        return;
+      }
+      el.textContent = "Cartas customizadas: " + draftCustomCards.map(c => `${c.name} (x${c.copies})`).join(", ");
+    }
+
+    document.getElementById("btnAddCustomCard").addEventListener("click", () => {
+      const name = document.getElementById("customName").value.trim();
+      if (!name) return;
+      draftCustomCards.push({
+        name,
+        color: document.getElementById("customColor").value,
+        effect: document.getElementById("customEffect").value,
+        copies: Math.max(1, Math.min(6, Number(document.getElementById("customCopies").value) || 1))
+      });
+      document.getElementById("customName").value = "";
+      renderCustomPreview();
+    });
+
+    document.getElementById("btnSaveRules").addEventListener("click", () => {
+      rules = {
+        stack2on2: document.getElementById("optStack2on2").checked,
+        stack4on4: document.getElementById("optStack4on4").checked,
+        stack2on4: document.getElementById("optStack2on4").checked,
+        stack4on2: document.getElementById("optStack4on2").checked,
+        reverseRole: document.getElementById("optReverseRole").value,
+        customCards: [...draftCustomCards]
+      };
+      document.getElementById("optionsModal").classList.remove("open");
+      initGame();
+    });
+
+    initGame();
+  </script>
+</body>
 </html>
