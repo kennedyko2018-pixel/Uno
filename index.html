@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-Pixel Lab — UNO Table Arena</title>
+  <title>K-Pixel Lab — UNO Top-Down Arena</title>
   <style>
     :root {
       --bg-void: #07080c;
@@ -43,8 +43,8 @@
     body {
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 50% 42%, rgba(255, 107, 0, 0.09), transparent 58%),
-        radial-gradient(rgba(0, 0, 0, 0.86) 1.3px, transparent 1.3px);
+        radial-gradient(circle at 50% 45%, rgba(255, 107, 0, 0.08), transparent 60%),
+        radial-gradient(rgba(0, 0, 0, 0.88) 1.3px, transparent 1.3px);
       background-size: 100% 100%, 8px 8px;
       color: var(--text-primary);
       min-height: 100vh;
@@ -58,7 +58,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
     }
 
     .halftone-box::before {
@@ -66,7 +66,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.52) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1px);
       background-size: 6px 6px;
       pointer-events: none;
     }
@@ -76,6 +76,7 @@
       z-index: 1;
     }
 
+    /* Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -170,14 +171,22 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      min-height: 750px;
-      background: radial-gradient(ellipse at 50% 45%, #161a26 0%, #0d1017 75%, #080a0f 100%);
+      min-height: 780px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 64px
+        ),
+        radial-gradient(ellipse at 50% 45%, #191d2b 0%, #0d1018 75%, #08090e 100%);
       border: 1px solid rgba(255, 107, 0, 0.24);
       overflow: hidden;
     }
 
     .action-ticker {
-      background: rgba(23, 26, 38, 0.94);
+      background: rgba(23, 26, 38, 0.95);
       border-left: 4px solid var(--accent);
       border-top: 1px solid var(--border-glass);
       border-right: 1px solid var(--border-glass);
@@ -201,242 +210,235 @@
     }
 
     /* ==========================================================
-       MESA COM PESSOAS SENTADAS (CABEÇA, CORPO, BRAÇOS E MÃOS)
+       CENA TOP-DOWN (MESA OVAL + JOGADORES EM VOLTA)
     ========================================================== */
-    .table-stage {
+    .topdown-stage {
       position: relative;
       flex: 1;
-      min-height: 465px;
+      min-height: 500px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 46px 20px 18px;
+      padding: 58px 28px 42px;
     }
 
-    .wood-table-rim {
+    .oval-table-frame {
       position: relative;
-      width: min(760px, 88%);
-      height: 330px;
+      width: min(740px, 86%);
+      height: 340px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #2d241f 0%, #171310 100%);
-      padding: 14px;
+      background: linear-gradient(180deg, #2d221b 0%, #16110e 100%);
+      padding: 15px;
       box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.8),
-        inset 0 2px 4px rgba(255, 255, 255, 0.14),
-        0 0 0 2px rgba(255, 107, 0, 0.24);
+        0 30px 64px rgba(0, 0, 0, 0.85),
+        inset 0 2px 5px rgba(255, 255, 255, 0.14),
+        0 0 0 2px rgba(255, 107, 0, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .felt-surface {
+    .oval-felt {
       width: 100%;
       height: 100%;
       border-radius: 999px;
-      background: radial-gradient(ellipse at 50% 45%, #1e293b 0%, #111827 65%, #0b0f19 100%);
+      background:
+        radial-gradient(ellipse at 50% 48%, #222d42 0%, #121826 68%, #0b0f19 100%);
       background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(255, 107, 0, 0.1) 0%, transparent 65%),
+        radial-gradient(ellipse at 50% 48%, rgba(255, 107, 0, 0.11) 0%, transparent 65%),
         radial-gradient(rgba(0, 0, 0, 0.55) 1.1px, transparent 1.1px);
       background-size: 100% 100%, 6px 6px;
       border: 2px solid rgba(255, 107, 0, 0.25);
-      box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 12px 32px rgba(0, 0, 0, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
     }
 
-    /* Posição dos jogadores sentados ao redor da mesa */
-    .person-seat {
+    .table-watermark {
       position: absolute;
-      z-index: 16;
+      bottom: 24px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    /* Jogadores vistos de cima ao redor da mesa */
+    .topdown-player {
+      position: absolute;
+      z-index: 18;
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 155px;
-      transition: transform 0.25s ease;
+      width: 148px;
+      transition: transform 0.22s ease;
     }
 
-    .seat-top {
-      top: -86px;
+    .pos-top-center {
+      top: -98px;
       left: 50%;
       transform: translateX(-50%);
     }
 
-    .seat-left {
-      left: -64px;
-      top: 44%;
+    .pos-top-left {
+      top: -78px;
+      left: 14%;
+    }
+
+    .pos-top-right {
+      top: -78px;
+      right: 14%;
+    }
+
+    .pos-left {
+      left: -76px;
+      top: 50%;
       transform: translateY(-50%);
     }
 
-    .seat-right {
-      right: -64px;
-      top: 44%;
+    .pos-right {
+      right: -76px;
+      top: 50%;
       transform: translateY(-50%);
     }
 
-    @media (max-width: 820px) {
-      .wood-table-rim { width: 96%; height: 360px; }
-      .seat-left { left: -12px; top: 24%; transform: scale(0.84); }
-      .seat-right { right: -12px; top: 24%; transform: scale(0.84); }
-      .seat-top { top: -72px; transform: translateX(-50%) scale(0.86); }
+    .pos-bottom {
+      bottom: -96px;
+      left: 50%;
+      transform: translateX(-50%);
     }
 
-    /* Personagem ilustrado (Cabeça, Corpo, Braços) */
-    .person-figure {
+    @media (max-width: 840px) {
+      .oval-table-frame { width: 95%; height: 370px; }
+      .pos-top-left { left: 2%; top: -72px; transform: scale(0.82); }
+      .pos-top-right { right: 2%; top: -72px; transform: scale(0.82); }
+      .pos-top-center { top: -86px; transform: translateX(-50%) scale(0.84); }
+      .pos-left { left: -24px; top: 46%; transform: translateY(-50%) scale(0.8); }
+      .pos-right { right: -24px; top: 46%; transform: translateY(-50%) scale(0.8); }
+      .pos-bottom { bottom: -84px; transform: translateX(-50%) scale(0.85); }
+    }
+
+    .topdown-figure-wrap {
       position: relative;
       width: 112px;
-      height: 106px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
-      transition: transform 0.2s ease;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.75));
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .person-seat.active-turn .person-figure {
-      transform: translateY(-4px) scale(1.06);
-      filter: drop-shadow(0 0 14px rgba(255, 107, 0, 0.65));
+    .topdown-player.active-turn .topdown-figure-wrap {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 16px rgba(255, 107, 0, 0.72));
     }
 
-    /* Animação do braço pegando ou jogando carta */
-    .arm-right {
-      transform-origin: 76px 64px;
-      transition: transform 0.28s cubic-bezier(0.2, 1.2, 0.3, 1);
+    /* Braços estendem em direção à mesa ao comprar/jogar */
+    .arm-reach-r {
+      transform-origin: 76px 56px;
+      transition: transform 0.26s cubic-bezier(0.2, 1.25, 0.3, 1);
     }
-    .arm-left {
-      transform-origin: 36px 64px;
-      transition: transform 0.28s cubic-bezier(0.2, 1.2, 0.3, 1);
-    }
-
-    .person-seat.reaching .arm-right {
-      transform: rotate(-38deg) translateY(-6px);
+    .arm-reach-l {
+      transform-origin: 36px 56px;
+      transition: transform 0.26s cubic-bezier(0.2, 1.25, 0.3, 1);
     }
 
-    /* Animação de IRRITADO (+4 / +2) */
-    .person-seat.angry .person-figure {
-      animation: bodyRage 0.36s ease-in-out infinite;
-      filter: drop-shadow(0 0 18px rgba(255, 42, 60, 0.85));
+    .topdown-player.reaching .arm-reach-r {
+      transform: translateY(10px) scaleY(1.08);
     }
 
-    .person-seat.angry .arm-left {
-      transform: rotate(36deg) translateY(-8px);
-    }
-    .person-seat.angry .arm-right {
-      transform: rotate(-36deg) translateY(-8px);
-    }
-
-    @keyframes bodyRage {
-      0%, 100% { transform: translateX(0) rotate(0deg) scale(1.07); }
-      25% { transform: translateX(-5px) rotate(-3deg) scale(1.07); }
-      50% { transform: translateX(5px) rotate(3deg) scale(1.07); }
-      75% { transform: translateX(-4px) rotate(-2deg) scale(1.07); }
+    /* Reação de irritação quando leva +4 ou +2 */
+    .topdown-player.angry .topdown-figure-wrap {
+      animation: topdownRage 0.34s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 42, 60, 0.9));
     }
 
-    /* Leque de cartas nas mãos da pessoa */
-    .hands-cards-holder {
-      margin-top: -22px;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      padding: 0 8px;
+    .topdown-player.angry .arm-reach-l,
+    .topdown-player.angry .arm-reach-r {
+      transform: translateY(6px);
     }
 
-    .opp-mini-card {
-      width: 24px;
-      height: 36px;
-      border-radius: 5px;
-      background: linear-gradient(145deg, #1b2030, #0b0d14);
-      border: 2px solid #f4f6fb;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
-      margin-left: -12px;
-      position: relative;
-    }
-    .opp-mini-card:first-child { margin-left: 0; }
-    .opp-mini-card::after {
-      content: "";
-      position: absolute;
-      inset: 5px 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      transform: rotate(-24deg);
+    @keyframes topdownRage {
+      0%, 100% { transform: rotate(0deg) scale(1.08); }
+      25% { transform: rotate(-4deg) scale(1.08); }
+      50% { transform: rotate(4deg) scale(1.08); }
+      75% { transform: rotate(-3deg) scale(1.08); }
     }
 
-    /* Placa com nome e contagem */
-    .seat-nameplate {
-      margin-top: 4px;
-      background: rgba(16, 19, 30, 0.95);
+    .player-tag {
+      background: rgba(15, 18, 28, 0.95);
       border: 1.5px solid var(--border-glass);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 3px 10px;
+      font-size: 11px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
+      gap: 5px;
       white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
     }
 
-    .person-seat.active-turn .seat-nameplate {
+    .topdown-player.active-turn .player-tag {
       border-color: var(--accent);
-      background: rgba(255, 107, 0, 0.18);
+      background: rgba(255, 107, 0, 0.2);
     }
 
-    .person-seat.angry .seat-nameplate {
+    .topdown-player.angry .player-tag {
       border-color: #ff2a3c;
-      background: #42101a;
+      background: #47101b;
     }
 
-    /* Balão de fala / irritação */
-    .speech-bubble {
+    .reaction-bubble {
       position: absolute;
-      top: -26px;
+      top: -24px;
       left: 50%;
       transform: translateX(-50%);
       background: #ff2a3c;
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(255, 42, 60, 0.6);
-      animation: popBubble 0.25s cubic-bezier(0.2, 1.3, 0.4, 1);
-      z-index: 30;
+      box-shadow: 0 6px 16px rgba(255, 42, 60, 0.65);
+      z-index: 35;
+      animation: popBubble 0.24s ease-out;
     }
 
-    .speech-bubble.happy {
+    .reaction-bubble.happy {
       background: var(--accent);
       color: #07080c;
-      box-shadow: 0 6px 16px var(--accent-glow);
     }
 
     @keyframes popBubble {
-      from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.7); }
+      from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.75); }
       to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
-    /* Centro da mesinha */
+    /* Centro da Mesa */
     .center-piles {
       display: flex;
       align-items: center;
       gap: 22px;
-      z-index: 5;
+      z-index: 6;
     }
 
     .deck-stack {
       position: relative;
-      width: 90px;
-      height: 134px;
+      width: 88px;
+      height: 130px;
       cursor: pointer;
       transition: transform 0.16s ease;
       background: none;
       border: none;
     }
 
-    .deck-stack:hover:not(:disabled) { transform: translateY(-5px) scale(1.04); }
+    .deck-stack:hover:not(:disabled) { transform: translateY(-4px) scale(1.04); }
     .deck-stack:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .deck-layer {
@@ -445,7 +447,7 @@
       border-radius: 14px;
       background: linear-gradient(145deg, #1a1e2b, #0c0e14);
       border: 3.5px solid #f4f6fb;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -490,21 +492,21 @@
 
     .discard-slot {
       position: relative;
-      width: 92px;
-      height: 136px;
+      width: 90px;
+      height: 132px;
       display: grid;
       place-items: center;
     }
 
     .table-hud {
-      background: rgba(14, 17, 26, 0.92);
+      background: rgba(13, 16, 25, 0.92);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      min-width: 172px;
+      gap: 6px;
+      min-width: 168px;
       backdrop-filter: blur(6px);
     }
 
@@ -536,12 +538,10 @@
       animation: pulseUno 0.7s infinite alternate;
     }
 
-    /* ==========================================================
-       CARTAS UNO REALISTAS
-    ========================================================== */
+    /* Cartas UNO Realistas */
     .uno-card {
-      width: 94px;
-      height: 140px;
+      width: 92px;
+      height: 136px;
       border-radius: 15px;
       background: #ffffff;
       padding: 4.5px;
@@ -596,7 +596,7 @@
     .uno-center-symbol {
       transform: rotate(24deg);
       font-weight: 900;
-      font-size: 35px;
+      font-size: 34px;
       line-height: 1;
       text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.22);
     }
@@ -608,7 +608,7 @@
     .uno-card[data-color="wild"] .uno-center-symbol {
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 2px #000;
-      font-size: 27px;
+      font-size: 26px;
     }
 
     .uno-corner {
@@ -653,17 +653,16 @@
       cursor: not-allowed;
     }
 
-    /* Carta Voando */
     .flying-card {
       position: fixed;
       z-index: 999;
       pointer-events: none;
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s ease;
     }
 
     .flying-card-back {
-      width: 68px;
-      height: 102px;
+      width: 66px;
+      height: 98px;
       border-radius: 11px;
       background: linear-gradient(145deg, #1b2030, #0b0d14);
       border: 3px solid #fff;
@@ -678,15 +677,15 @@
       color: #fff;
       font-weight: 900;
       font-size: 10px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       border-radius: 50%;
       transform: rotate(-24deg);
       border: 2px solid #fff;
     }
 
-    /* Sua Zona na Base da Mesa (com seu personagem sentado também!) */
+    /* Sua Mão na Base */
     .player-zone {
-      background: rgba(16, 18, 26, 0.92);
+      background: rgba(16, 18, 26, 0.94);
       border: 1.5px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 12px 16px 14px;
@@ -694,6 +693,7 @@
       flex-direction: column;
       gap: 8px;
       position: relative;
+      z-index: 20;
       transition: all 0.22s ease;
     }
 
@@ -705,7 +705,7 @@
     .player-zone.angry {
       border-color: #ff2a3c !important;
       background: linear-gradient(180deg, rgba(66, 14, 24, 0.92), rgba(20, 12, 18, 0.95)) !important;
-      animation: bodyRage 0.38s ease-in-out infinite;
+      animation: topdownRage 0.36s ease-in-out infinite;
     }
 
     .player-toolbar {
@@ -722,13 +722,12 @@
       justify-content: center;
       padding: 18px 12px 4px;
       overflow-x: auto;
-      min-height: 165px;
+      min-height: 162px;
     }
 
     .hand-scroll .uno-card { margin-left: -22px; }
     .hand-scroll .uno-card:first-child { margin-left: 0; }
 
-    /* Sidebar */
     .sidebar {
       padding: 16px;
       display: flex;
@@ -758,7 +757,7 @@
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 12px;
-      max-height: 490px;
+      max-height: 510px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -774,7 +773,6 @@
     }
     .log-entry strong { color: var(--text-primary); }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -881,7 +879,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-pill">K-PIXEL LAB</span>
-      <span class="brand-title">UNO TABLE ARENA</span>
+      <span class="brand-title">UNO TOP-DOWN ARENA</span>
     </div>
 
     <div class="nav-actions">
@@ -894,23 +892,20 @@
 
   <main class="workspace">
     <section class="halftone-box arena">
-      <!-- Faixa de Último Lance -->
       <div class="action-ticker">
         <div>
-          <span class="ticker-tag">Na mesa</span>
+          <span class="ticker-tag">Último lance</span>
           <span id="lastActionText" style="margin-left:8px;">Aguardando início...</span>
         </div>
         <span id="botSpeedLabel" style="font-size:11px; color:var(--text-secondary);">Ritmo: 1.4s</span>
       </div>
 
-      <!-- Mesinha Oval com Pessoas Sentadas -->
-      <div class="table-stage">
-        <div class="wood-table-rim">
-          <div class="felt-surface">
-            <!-- Camada das Pessoas Sentadas ao redor da mesa -->
-            <div id="seatsLayer"></div>
+      <!-- Vista Top-Down com Mesa Oval e Jogadores à Volta -->
+      <div class="topdown-stage">
+        <div class="oval-table-frame">
+          <div class="oval-felt">
+            <div id="topdownPlayersLayer"></div>
 
-            <!-- Centro: Monte + Descarte + HUD -->
             <div class="center-piles">
               <button class="deck-stack" id="btnDrawDeck" title="Comprar carta do monte">
                 <div class="deck-layer"></div>
@@ -939,26 +934,25 @@
                 <div id="hudStackBox" style="display:none;" class="stack-banner"></div>
               </div>
             </div>
+
+            <div class="table-watermark">K-PIXEL LAB • SALOON</div>
           </div>
         </div>
       </div>
 
-      <!-- Sua Área na Base da Mesa -->
+      <!-- Mão do Jogador na Base -->
       <div class="player-zone" id="playerZone">
         <div id="myBubbleSlot"></div>
         <div class="player-toolbar">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div id="myPersonMini"></div>
-            <div>
-              <strong>Você</strong>
-              <span class="rule-chip on" id="handCountBadge" style="margin-left:6px;">0 cartas</span>
-              <span class="brand-pill" id="myTurnBadge" style="display:none; margin-left:6px;">SUA VEZ</span>
-            </div>
+            <strong>A tua Mão</strong>
+            <span class="rule-chip on" id="handCountBadge">0 cartas</span>
+            <span class="brand-pill" id="myTurnBadge" style="display:none;">TUA VEZ</span>
           </div>
 
           <div style="display:flex; gap:10px; align-items:center;">
             <button class="btn" id="btnCatchUno" style="display:none; border-color:#ff2a5f; color:#ff7a9c;">
-              Pegar sem UNO! (+2)
+              Apanhar sem UNO! (+2)
             </button>
             <button class="btn btn-uno" id="btnSayUno">UNO!</button>
           </div>
@@ -970,7 +964,7 @@
 
     <aside class="halftone-box sidebar">
       <div>
-        <strong style="font-size:14px;">Regras Ativas na Sala</strong>
+        <strong style="font-size:14px;">Regras Ativas na Mesa</strong>
         <div class="rules-chips" id="activeRulesChips" style="margin-top:8px;"></div>
       </div>
 
@@ -1010,13 +1004,13 @@
 
         <div class="setting-item">
           <div>
-            <strong>Jogadores na Mesinha</strong>
-            <div class="setting-desc">Escolha quantas pessoas sentam ao redor da mesa.</div>
+            <strong>Jogadores em Volta da Mesa</strong>
+            <div class="setting-desc">Escolha quantos oponentes sentam à mesa contigo.</div>
           </div>
           <select id="optBotCount">
-            <option value="3" selected>3 Oponentes (Mesa cheia - 4 lugares)</option>
+            <option value="3" selected>3 Oponentes (4 lugares)</option>
             <option value="2">2 Oponentes (3 lugares)</option>
-            <option value="1">1 Oponente (Duelo frente a frente)</option>
+            <option value="1">1 Oponente (Duelo)</option>
           </select>
         </div>
 
@@ -1055,7 +1049,7 @@
         <div class="setting-item">
           <div>
             <strong>Regra do 0 (Rotação de Mãos)</strong>
-            <div class="setting-desc">Ao jogar 0, todos passam suas cartas para a pessoa ao lado.</div>
+            <div class="setting-desc">Ao jogar 0, todos passam as cartas para o jogador seguinte.</div>
           </div>
           <label class="switch"><input type="checkbox" id="optZeroRotate" /><span class="slider"></span></label>
         </div>
@@ -1063,7 +1057,7 @@
         <div class="setting-item">
           <div>
             <strong>Regra do 7 (Trocar Mão)</strong>
-            <div class="setting-desc">Ao jogar 7, troca sua mão com quem tiver menos cartas.</div>
+            <div class="setting-desc">Ao jogar 7, troca a mão com quem tiver menos cartas.</div>
           </div>
           <label class="switch"><input type="checkbox" id="optSevenSwap" /><span class="slider"></span></label>
         </div>
@@ -1073,7 +1067,7 @@
         <div class="setting-item">
           <div>
             <strong>Função da carta Inverter (⇄)</strong>
-            <div class="setting-desc">Transforme a carta Inverter em outra ação.</div>
+            <div class="setting-desc">Transforma a carta Inverter noutra ação.</div>
           </div>
           <select id="optReverseRole">
             <option value="reverse">Inverter Sentido (Padrão)</option>
@@ -1085,7 +1079,7 @@
         <div class="setting-item">
           <div>
             <strong>Função da carta Bloquear (⊘)</strong>
-            <div class="setting-desc">Altere o efeito quando alguém joga Bloquear.</div>
+            <div class="setting-desc">Altera o efeito quando alguém joga Bloquear.</div>
           </div>
           <select id="optSkipRole">
             <option value="skip">Pular Próximo (Padrão)</option>
@@ -1107,7 +1101,7 @@
           </select>
           <select id="customEffect">
             <option value="draw3">Próximo compra +3</option>
-            <option value="all_draw1">Todos os outros compram +1</option>
+            <option value="all_draw1">Outros compram +1</option>
             <option value="skip_all">Pula todos (joga de novo)</option>
             <option value="swap_lowest">Troca mão com quem tem menos cartas</option>
           </select>
@@ -1128,7 +1122,7 @@
   <!-- Modal Seletor de Cor -->
   <div class="modal-overlay" id="colorModal">
     <div class="halftone-box modal-card" style="max-width:380px;">
-      <h3 style="text-align:center;">Escolha a Nova Cor Ativa</h3>
+      <h3 style="text-align:center;">Escolhe a Nova Cor Ativa</h3>
       <div class="color-grid">
         <button class="color-pick-btn" style="background:linear-gradient(135deg, var(--uno-red-1), var(--uno-red-2)); color:#fff;" data-pick="red">VERMELHO</button>
         <button class="color-pick-btn" style="background:linear-gradient(135deg, var(--uno-blue-1), var(--uno-blue-2)); color:#fff;" data-pick="blue">AZUL</button>
@@ -1139,9 +1133,6 @@
   </div>
 
   <script>
-    /* ==========================================================
-       WEB AUDIO SYNTH
-    ========================================================== */
     let soundEnabled = true;
     let botsPaused = false;
     let audioCtx = null;
@@ -1184,90 +1175,65 @@
     };
 
     /* ==========================================================
-       GERADOR DE PESSOA ILUSTRADA (CABEÇA, CORPO, BRAÇOS, MÃOS)
+       PESSOA VISTA DE CIMA (CABEÇA/CHAPÉU, OMBROS E BRAÇOS)
     ========================================================== */
-    function renderPersonSVG(appearance, mood = "neutral", size = 108) {
-      const { skin, hair, shirt, hairStyle } = appearance;
+    function renderTopDownPersonSVG(appearance, mood = "neutral", rotationDeg = 0, size = 108) {
+      const { skin, hat, shirt, style } = appearance;
       const isAngry = mood === "angry";
-      const isHappy = mood === "happy";
+      const bodyColor = isAngry ? "#ff2a3c" : shirt;
 
-      // Expressão facial dinâmica
-      const browLeft = isAngry
-        ? `<line x1="42" y1="30" x2="52" y2="34" stroke="#111" stroke-width="2.6" stroke-linecap="round" />`
-        : `<path d="M42 31 Q47 29 52 31" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" />`;
-      const browRight = isAngry
-        ? `<line x1="70" y1="30" x2="60" y2="34" stroke="#111" stroke-width="2.6" stroke-linecap="round" />`
-        : `<path d="M60 31 Q65 29 70 31" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" />`;
+      // Vista de cima: cabeça/chapéu voltado para o centro da mesa
+      const headOrHat = style === "cap"
+        ? `
+          <ellipse cx="56" cy="54" rx="20" ry="18" fill="${hat}" stroke="#0b0d14" stroke-width="2.4" />
+          <path d="M40 66 Q56 76 72 66 Q56 71 40 66 Z" fill="#141722" />
+        `
+        : style === "visor"
+          ? `
+            <circle cx="56" cy="54" r="19" fill="${hat}" stroke="#0b0d14" stroke-width="2.4" />
+            <path d="M39 54 A17 17 0 0 1 73 54" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" />
+          `
+          : `
+            <circle cx="56" cy="54" r="19" fill="${hat}" stroke="#0b0d14" stroke-width="2.4" />
+            <circle cx="56" cy="49" r="7" fill="rgba(255,255,255,0.14)" />
+          `;
 
-      const eyeColor = isAngry ? "#ff2a3c" : "#14161f";
-      const mouthSvg = isAngry
-        ? `<path d="M49 48 Q56 42 63 48 Q56 53 49 48 Z" fill="#7a0c18" stroke="#111" stroke-width="1.5" />`
-        : isHappy
-          ? `<path d="M48 45 Q56 54 64 45 Z" fill="#fff" stroke="#111" stroke-width="1.5" />`
-          : `<path d="M50 46 Q56 50 62 46" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" />`;
-
-      const hairSvg = hairStyle === "spiky"
-        ? `<path d="M35 32 L38 14 L46 21 L56 10 L65 21 L74 14 L77 32 Z" fill="${hair}" />`
-        : hairStyle === "bun"
-          ? `<circle cx="56" cy="11" r="9" fill="${hair}" /><path d="M36 33 C36 16, 76 16, 76 33 C70 24, 42 24, 36 33 Z" fill="${hair}" />`
-          : `<path d="M36 34 C35 15, 77 15, 76 34 C72 22, 40 22, 36 34 Z" fill="${hair}" />`;
-
-      const angerMark = isAngry
-        ? `<g stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round">
-             <path d="M76 16 L80 20 L84 16" fill="none"/>
-             <path d="M76 25 L80 21 L84 25" fill="none"/>
-           </g>`
+      const rageSparks = isAngry
+        ? `
+          <g stroke="#ff3b30" stroke-width="2.5" stroke-linecap="round">
+            <line x1="25" y1="26" x2="33" y2="34" />
+            <line x1="87" y1="26" x2="79" y2="34" />
+            <line x1="56" y1="16" x2="56" y2="25" />
+          </g>
+        `
         : "";
 
       return `
-        <svg width="${size}" height="${size * 0.94}" viewBox="0 0 112 106" xmlns="http://www.w3.org/2000/svg">
-          <!-- Encosto da Cadeira -->
-          <rect x="30" y="42" width="52" height="46" rx="14" fill="#1e2230" stroke="#343b52" stroke-width="2.5" />
-
-          <!-- Tronco / Camisa -->
-          <path d="M28 96 C28 68, 40 58, 56 58 C72 58, 84 68, 84 96 Z" fill="${shirt}" stroke="#0d0f17" stroke-width="2.5" />
-          <!-- Detalhe Gola -->
-          <path d="M47 59 L56 69 L65 59" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round" />
-
-          <!-- Pescoço -->
-          <rect x="50" y="50" width="12" height="12" rx="5" fill="${skin}" />
-
-          <!-- Cabeça -->
-          <circle cx="56" cy="36" r="19" fill="${skin}" stroke="#0d0f17" stroke-width="2.2" />
-
-          <!-- Orelhas -->
-          <circle cx="36.5" cy="37" r="3.5" fill="${skin}" />
-          <circle cx="75.5" cy="37" r="3.5" fill="${skin}" />
-
-          <!-- Cabelo -->
-          ${hairSvg}
-
-          <!-- Rosto -->
-          ${browLeft}
-          ${browRight}
-          <circle cx="48" cy="37" r="2.6" fill="${eyeColor}" />
-          <circle cx="64" cy="37" r="2.6" fill="${eyeColor}" />
-          ${mouthSvg}
-          ${angerMark}
-
-          <!-- Braço Esquerdo + Mão -->
-          <g class="arm-left">
-            <path d="M34 64 C20 72, 24 88, 42 88" fill="none" stroke="${shirt}" stroke-width="11" stroke-linecap="round" />
-            <circle cx="43" cy="88" r="5.5" fill="${skin}" stroke="#0d0f17" stroke-width="1.8" />
+        <svg width="${size}" height="${size}" viewBox="0 0 112 112" style="transform: rotate(${rotationDeg}deg);" xmlns="http://www.w3.org/2000/svg">
+          <!-- Braço Esquerdo em direção à mesa -->
+          <g class="arm-reach-l">
+            <path d="M30 58 C24 74, 34 88, 44 92" fill="none" stroke="${bodyColor}" stroke-width="11" stroke-linecap="round" />
+            <circle cx="44" cy="93" r="5.5" fill="${skin}" stroke="#0b0d14" stroke-width="1.8" />
           </g>
 
-          <!-- Braço Direito + Mão -->
-          <g class="arm-right">
-            <path d="M78 64 C92 72, 88 88, 70 88" fill="none" stroke="${shirt}" stroke-width="11" stroke-linecap="round" />
-            <circle cx="69" cy="88" r="5.5" fill="${skin}" stroke="#0d0f17" stroke-width="1.8" />
+          <!-- Braço Direito em direção à mesa -->
+          <g class="arm-reach-r">
+            <path d="M82 58 C88 74, 78 88, 68 92" fill="none" stroke="${bodyColor}" stroke-width="11" stroke-linecap="round" />
+            <circle cx="68" cy="93" r="5.5" fill="${skin}" stroke="#0b0d14" stroke-width="1.8" />
           </g>
+
+          <!-- Ombros / Tronco (vista de cima) -->
+          <ellipse cx="56" cy="56" rx="34" ry="20" fill="${bodyColor}" stroke="#0b0d14" stroke-width="2.5" />
+
+          <!-- Cabeça / Chapéu -->
+          ${headOrHat}
+
+          <!-- Marcas de irritação -->
+          ${rageSparks}
         </svg>
       `;
     }
 
-    /* ==========================================================
-       ANIMAÇÃO FÍSICA DE CARTA VOANDO NA MESA + GESTO DE BRAÇO
-    ========================================================== */
     function animateCardFlight(fromEl, toEl, faceDown = true, cardData = null) {
       if (!fromEl || !toEl) return;
       const fromRect = fromEl.getBoundingClientRect();
@@ -1275,15 +1241,15 @@
 
       const flyer = document.createElement("div");
       flyer.className = "flying-card";
-      flyer.style.left = `${fromRect.left + fromRect.width / 2 - 34}px`;
-      flyer.style.top = `${fromRect.top + fromRect.height / 2 - 51}px`;
+      flyer.style.left = `${fromRect.left + fromRect.width / 2 - 33}px`;
+      flyer.style.top = `${fromRect.top + fromRect.height / 2 - 49}px`;
 
       if (faceDown || !cardData) {
         flyer.innerHTML = `<div class="flying-card-back"></div>`;
       } else {
         const cardEl = createCardElement(cardData);
-        cardEl.style.width = "68px";
-        cardEl.style.height = "102px";
+        cardEl.style.width = "66px";
+        cardEl.style.height = "98px";
         flyer.appendChild(cardEl);
       }
 
@@ -1294,27 +1260,24 @@
 
       requestAnimationFrame(() => {
         flyer.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx > 0 ? 14 : -14}deg) scale(0.95)`;
-        flyer.style.opacity = "0.94";
+        flyer.style.opacity = "0.95";
       });
 
-      setTimeout(() => flyer.remove(), 500);
+      setTimeout(() => flyer.remove(), 480);
     }
 
     function triggerArmReach(playerIndex) {
-      const seatEl = document.getElementById(`seat_player_${playerIndex}`);
-      if (!seatEl) return;
-      seatEl.classList.add("reaching");
-      setTimeout(() => seatEl.classList.remove("reaching"), 450);
+      const el = document.getElementById(`player_seat_${playerIndex}`);
+      if (!el) return;
+      el.classList.add("reaching");
+      setTimeout(() => el.classList.remove("reaching"), 420);
     }
 
     function getSeatAnchorElement(playerIndex) {
       if (playerIndex === 0) return document.getElementById("playerZone");
-      return document.getElementById(`seat_player_${playerIndex}`);
+      return document.getElementById(`player_seat_${playerIndex}`);
     }
 
-    /* ==========================================================
-       REGRAS, ESTADO E REAÇÕES DOS JOGADORES
-    ========================================================== */
     const COLORS = ["red", "blue", "green", "yellow"];
     const COLOR_META = {
       red: { label: "Vermelho", bg: "var(--uno-red-1)", fg: "#fff" },
@@ -1326,17 +1289,17 @@
 
     const ANGRY_LINES = [
       "SÉRIO?! +4?! 🤬",
-      "AH NÃO, DE NOVO!",
-      "QUE SACANAGEM! 😤",
+      "AH NÃO, OUTRA VEZ!",
+      "QUE GOLPE BAIXO! 😤",
       "MEU BARALHO NÃO! 😡",
-      "VOU ME VINGAR!"
+      "VOU DAR O TROCO!"
     ];
 
     const PLAYER_APPEARANCES = [
-      { skin: "#f1c27d", hair: "#1f1b18", shirt: "#ff6b00", hairStyle: "short" }, // Você
-      { skin: "#e0ac69", hair: "#2c1e16", shirt: "#1e88e5", hairStyle: "spiky" }, // Lucas
-      { skin: "#8d5524", hair: "#12100e", shirt: "#2dce89", hairStyle: "bun" },   // Sofia
-      { skin: "#ffdbac", hair: "#8b3a2b", shirt: "#e53935", hairStyle: "short" }  // Rafa
+      { skin: "#f1c27d", hat: "#ff6b00", shirt: "#ff6b00", style: "cap" },
+      { skin: "#e0ac69", hat: "#1d8cf8", shirt: "#1e88e5", style: "visor" },
+      { skin: "#8d5524", hat: "#2dce89", shirt: "#127a48", style: "cap" },
+      { skin: "#ffdbac", hat: "#ffd60a", shirt: "#b81414", style: "beanie" }
     ];
 
     let rules = {
@@ -1364,9 +1327,9 @@
       return "kpx_" + Math.random().toString(36).slice(2, 10);
     }
 
-    function setLastAction(text) {
+    function setLastAction(htmlText) {
       const el = document.getElementById("lastActionText");
-      if (el) el.innerHTML = text;
+      if (el) el.innerHTML = htmlText;
     }
 
     function addLog(htmlText) {
@@ -1619,7 +1582,7 @@
       if (playerIndex === 0 && player.hand.length === 2 && !player.saidUno) {
         const penalty = drawFromDeck(2);
         player.hand.push(...penalty);
-        addLog(`⚠️ Você jogou sem apertar <strong>UNO!</strong> antes e comprou +2 cartas.`);
+        addLog(`⚠️ Jogaste sem gritar <strong>UNO!</strong> antes e compraste +2 cartas.`);
       }
 
       const [card] = player.hand.splice(idx, 1);
@@ -1663,9 +1626,9 @@
         triggerMood(victimIdx, "angry", line);
       } else if (eff === "skip") {
         steps = 2;
-        summary += ` • Próximo pulado`;
+        summary += ` • Próximo bloqueado`;
         SFX.playCard();
-        triggerMood(nextPlayerIndex(1), "angry", "PULADO?! 😒");
+        triggerMood(nextPlayerIndex(1), "angry", "BLOQUEADO?! 😒");
       } else if (eff === "reverse") {
         SFX.playCard();
         if (state.players.length === 2) {
@@ -1693,7 +1656,7 @@
           summary += ` • Outros compraram +1`;
         } else if (card.value === "skip_all") {
           steps = 0;
-          summary += ` • Joga de novo`;
+          summary += ` • Joga novamente`;
         } else if (card.value === "swap_lowest") {
           swapWithLowestHand(playerIndex);
         }
@@ -1730,7 +1693,7 @@
         const drawn = drawFromDeck(count);
         player.hand.push(...drawn);
         for (let i = 0; i < Math.min(count, 4); i++) {
-          setTimeout(() => animateCardFlight(deckEl, targetEl, true), i * 100);
+          setTimeout(() => animateCardFlight(deckEl, targetEl, true), i * 95);
         }
         triggerMood(playerIndex, "angry", `COMPREI +${count}! 🤬`);
         summary = `📥 <strong>${player.name}</strong> comprou <strong>+${count}</strong> cartas acumuladas.`;
@@ -1741,7 +1704,7 @@
         player.hand.push(...drawn);
         animateCardFlight(deckEl, targetEl, true);
         SFX.drawCard();
-        summary = `<strong>${player.name}</strong> pegou 1 carta do monte.`;
+        summary = `<strong>${player.name}</strong> comprou 1 carta.`;
       }
 
       player.saidUno = false;
@@ -1800,10 +1763,19 @@
         .join("");
     }
 
-    function getSeatPositionClass(botIdx, totalBots) {
-      if (totalBots === 1) return "seat-top";
-      if (totalBots === 2) return botIdx === 0 ? "seat-left" : "seat-right";
-      return ["seat-left", "seat-top", "seat-right"][botIdx] || "seat-top";
+    function getSeatLayout(botIdx, totalBots) {
+      if (totalBots === 1) return { posClass: "pos-top-center", rot: 180 };
+      if (totalBots === 2) {
+        return botIdx === 0
+          ? { posClass: "pos-left", rot: 90 }
+          : { posClass: "pos-right", rot: -90 };
+      }
+      const layouts = [
+        { posClass: "pos-left", rot: 90 },
+        { posClass: "pos-top-center", rot: 180 },
+        { posClass: "pos-right", rot: -90 }
+      ];
+      return layouts[botIdx] || { posClass: "pos-top-center", rot: 180 };
     }
 
     function render() {
@@ -1812,52 +1784,41 @@
         ? "Bots: Pausados"
         : `Ritmo: ${(rules.botDelayMs / 1000).toFixed(2).replace(/\.00$/, "")}s`;
 
-      // Renderiza pessoas sentadas ao redor da mesinha com cabeça, corpo, braços e cartas
-      const seatsLayer = document.getElementById("seatsLayer");
-      seatsLayer.innerHTML = "";
+      const layer = document.getElementById("topdownPlayersLayer");
+      layer.innerHTML = "";
       const bots = state.players.slice(1);
 
       bots.forEach((bot, idx) => {
         const realIdx = idx + 1;
         const isTurn = state.turnIndex === realIdx && !state.winner;
-        const posClass = getSeatPositionClass(idx, bots.length);
         const isAngry = bot.mood === "angry";
+        const { posClass, rot } = getSeatLayout(idx, bots.length);
 
-        const visibleCards = Math.min(bot.hand.length, 9);
-        const fanHtml = Array.from({ length: visibleCards })
-          .map((_, ci) => {
-            const angle = visibleCards > 1 ? (ci - (visibleCards - 1) / 2) * 5.5 : 0;
-            return `<div class="opp-mini-card" style="transform: rotate(${angle}deg);"></div>`;
-          })
-          .join("");
-
-        const seat = document.createElement("div");
-        seat.id = `seat_player_${realIdx}`;
-        seat.className = `person-seat ${posClass}` + (isTurn ? " active-turn" : "") + (isAngry ? " angry" : "");
+        const el = document.createElement("div");
+        el.id = `player_seat_${realIdx}`;
+        el.className = `topdown-player ${posClass}` + (isTurn ? " active-turn" : "") + (isAngry ? " angry" : "");
 
         const bubbleHtml = bot.bubble
-          ? `<div class="speech-bubble ${bot.mood === "happy" ? "happy" : ""}">${bot.bubble}</div>`
+          ? `<div class="reaction-bubble ${bot.mood === "happy" ? "happy" : ""}">${bot.bubble}</div>`
           : "";
 
-        seat.innerHTML = `
+        el.innerHTML = `
           ${bubbleHtml}
-          <div class="person-figure">
-            ${renderPersonSVG(bot.appearance, bot.mood, 108)}
+          <div class="topdown-figure-wrap">
+            ${renderTopDownPersonSVG(bot.appearance, bot.mood, rot, 108)}
           </div>
-          <div class="hands-cards-holder">${fanHtml}</div>
-          <div class="seat-nameplate">
+          <div class="player-tag">
             <strong>${bot.name}</strong>
             <span style="color:var(--text-secondary);">${bot.hand.length}</span>
             ${bot.saidUno ? "<strong style='color:var(--accent)'>UNO!</strong>" : ""}
           </div>
         `;
-        seatsLayer.appendChild(seat);
+        layer.appendChild(el);
       });
 
       const vulnerableBot = bots.find(b => b.hand.length === 1 && !b.saidUno);
       document.getElementById("btnCatchUno").style.display = vulnerableBot && !state.winner ? "inline-flex" : "none";
 
-      // Monte e Descarte
       document.getElementById("deckCountTag").textContent = `Monte: ${state.deck.length}`;
       const isMyTurn = state.turnIndex === 0 && !state.winner;
       document.getElementById("btnDrawDeck").disabled = !isMyTurn;
@@ -1872,7 +1833,6 @@
         discardSlot.appendChild(cardEl);
       }
 
-      // HUD
       const currentPlayer = state.players[state.turnIndex];
       document.getElementById("hudTurn").textContent = state.winner ? `🏆 ${state.winner}` : currentPlayer.name;
 
@@ -1892,18 +1852,15 @@
         stackBox.style.display = "none";
       }
 
-      // Sua Zona & Seu Personagem
       const me = state.players[0];
       const playerZone = document.getElementById("playerZone");
       const amAngry = me.mood === "angry";
       playerZone.classList.toggle("my-turn", isMyTurn);
       playerZone.classList.toggle("angry", amAngry);
       document.getElementById("myTurnBadge").style.display = isMyTurn ? "inline-block" : "none";
-      document.getElementById("myPersonMini").innerHTML = renderPersonSVG(me.appearance, me.mood, 48);
 
-      const myBubbleSlot = document.getElementById("myBubbleSlot");
-      myBubbleSlot.innerHTML = me.bubble
-        ? `<div class="speech-bubble ${me.mood === "happy" ? "happy" : ""}">${me.bubble}</div>`
+      document.getElementById("myBubbleSlot").innerHTML = me.bubble
+        ? `<div class="reaction-bubble ${me.mood === "happy" ? "happy" : ""}">${me.bubble}</div>`
         : "";
 
       document.getElementById("handCountBadge").textContent = `${me.hand.length} ${me.hand.length === 1 ? "carta" : "cartas"}`;
@@ -1999,7 +1956,7 @@
         target.hand.push(...drawFromDeck(2));
         animateCardFlight(document.getElementById("btnDrawDeck"), getSeatAnchorElement(idx), true);
         triggerMood(idx, "angry", "ESQUECI O UNO! 😡");
-        addLog(`🚨 Você pegou <strong>${target.name}</strong> sem gritar UNO! (+2 cartas)`);
+        addLog(`🚨 Apanhaste <strong>${target.name}</strong> sem gritar UNO! (+2 cartas)`);
         render();
       }
     });
