@@ -53,7 +53,6 @@
       overflow-x: hidden;
     }
 
-    /* Halftone surface helper */
     .halftone-box {
       position: relative;
       background: var(--bg-panel);
@@ -77,13 +76,12 @@
       z-index: 1;
     }
 
-    /* Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 24px;
-      background: rgba(17, 19, 27, 0.88);
+      background: rgba(17, 19, 27, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-glass);
       position: sticky;
@@ -128,7 +126,7 @@
       color: var(--text-primary);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -142,10 +140,6 @@
       transform: translateY(-2px);
       border-color: var(--accent);
       background: #282e42;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(0);
     }
 
     .btn:disabled {
@@ -163,7 +157,6 @@
 
     .btn-primary:hover:not(:disabled) {
       background: linear-gradient(180deg, #ff8c38, #ff6b00);
-      box-shadow: 0 8px 25px rgba(255, 107, 0, 0.45);
     }
 
     .btn-uno {
@@ -178,15 +171,14 @@
     }
 
     .btn-uno.urgent {
-      animation: pulseUno 0.7s infinite alternate;
+      animation: pulseUno 0.75s infinite alternate;
     }
 
     @keyframes pulseUno {
-      from { transform: scale(1); box-shadow: 0 0 18px rgba(255, 107, 0, 0.5); }
-      to { transform: scale(1.08); box-shadow: 0 0 34px rgba(255, 42, 95, 0.85); }
+      from { transform: scale(1); box-shadow: 0 0 16px rgba(255, 107, 0, 0.45); }
+      to { transform: scale(1.06); box-shadow: 0 0 30px rgba(255, 42, 95, 0.8); }
     }
 
-    /* Main workspace */
     .workspace {
       flex: 1;
       max-width: 1400px;
@@ -194,33 +186,54 @@
       margin: 0 auto;
       padding: 18px;
       display: grid;
-      grid-template-columns: 1fr 310px;
+      grid-template-columns: 1fr 315px;
       gap: 18px;
     }
 
     @media (max-width: 980px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+      .workspace { grid-template-columns: 1fr; }
     }
 
-    /* Arena / Felt Table */
     .arena {
-      padding: 22px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
       min-height: 640px;
-      background:
-        radial-gradient(ellipse at 50% 48%, #1b2030 0%, #10131c 68%, #0b0d13 100%);
+      background: radial-gradient(ellipse at 50% 48%, #1b2030 0%, #10131c 68%, #0b0d13 100%);
       border: 1px solid rgba(255, 107, 0, 0.22);
       overflow: hidden;
     }
 
-    /* Opponents row */
+    .action-ticker {
+      background: rgba(24, 27, 38, 0.94);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border-glass);
+      border-right: 1px solid var(--border-glass);
+      border-bottom: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
     .opponents-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
     }
 
@@ -238,8 +251,20 @@
 
     .bot-seat.active-turn {
       border-color: var(--accent);
-      background: rgba(255, 107, 0, 0.12);
+      background: rgba(255, 107, 0, 0.14);
       box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.28);
+    }
+
+    .turn-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--accent);
+      color: #08090d;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
     }
 
     .bot-avatar {
@@ -253,6 +278,7 @@
       font-weight: 900;
       font-size: 14px;
       color: var(--accent);
+      flex-shrink: 0;
     }
 
     .mini-cards-fan {
@@ -280,28 +306,16 @@
       transform: rotate(-20deg);
     }
 
-    /* Center Table Zone */
     .table-center {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 36px;
-      padding: 28px 16px;
+      gap: 32px;
+      padding: 20px 14px;
       flex-wrap: wrap;
     }
 
-    .direction-ring {
-      position: absolute;
-      width: 330px;
-      height: 210px;
-      border-radius: 999px;
-      border: 2px dashed rgba(255, 107, 0, 0.24);
-      pointer-events: none;
-      transition: transform 0.4s ease;
-    }
-
-    /* Realistic Deck Stack */
     .deck-stack {
       position: relative;
       width: 108px;
@@ -312,14 +326,8 @@
       border: none;
     }
 
-    .deck-stack:hover:not(:disabled) {
-      transform: translateY(-5px) scale(1.03);
-    }
-
-    .deck-stack:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .deck-stack:hover:not(:disabled) { transform: translateY(-5px) scale(1.03); }
+    .deck-stack:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .deck-layer {
       position: absolute;
@@ -343,11 +351,9 @@
       background: linear-gradient(135deg, var(--accent), #c93b00);
       transform: rotate(-24deg);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       border: 3px solid #fff;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
     }
 
     .deck-oval span {
@@ -356,7 +362,6 @@
       color: #fff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
       transform: rotate(10deg);
-      letter-spacing: 0.04em;
     }
 
     .deck-count-tag {
@@ -374,7 +379,6 @@
       white-space: nowrap;
     }
 
-    /* Discard Area */
     .discard-slot {
       position: relative;
       width: 112px;
@@ -383,17 +387,15 @@
       place-items: center;
     }
 
-    /* HUD Status Card */
     .hud-panel {
       background: rgba(24, 27, 38, 0.92);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 15px 18px;
       min-width: 230px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      backdrop-filter: blur(8px);
+      gap: 9px;
     }
 
     .hud-row {
@@ -407,7 +409,6 @@
     .color-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 800;
@@ -424,21 +425,15 @@
       font-weight: 900;
       font-size: 13px;
       text-align: center;
-      animation: pulseUno 0.9s infinite alternate;
     }
 
-    /* ==========================================================
-       REALISTIC UNO PLAYING CARD DESIGN
-    ========================================================== */
     .uno-card {
       width: 106px;
       height: 158px;
       border-radius: 16px;
       background: #ffffff;
       padding: 5px;
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
-        0 2px 5px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       position: relative;
       user-select: none;
       cursor: pointer;
@@ -458,37 +453,12 @@
       justify-content: center;
     }
 
-    /* Color gradients */
-    .uno-card[data-color="red"] .uno-card-face {
-      background: radial-gradient(circle at 30% 25%, var(--uno-red-1), var(--uno-red-2));
-    }
-    .uno-card[data-color="blue"] .uno-card-face {
-      background: radial-gradient(circle at 30% 25%, var(--uno-blue-1), var(--uno-blue-2));
-    }
-    .uno-card[data-color="green"] .uno-card-face {
-      background: radial-gradient(circle at 30% 25%, var(--uno-green-1), var(--uno-green-2));
-    }
-    .uno-card[data-color="yellow"] .uno-card-face {
-      background: radial-gradient(circle at 30% 25%, var(--uno-yellow-1), var(--uno-yellow-2));
-    }
-    .uno-card[data-color="wild"] .uno-card-face {
-      background: radial-gradient(circle at 30% 25%, var(--uno-wild-1), var(--uno-wild-2));
-    }
+    .uno-card[data-color="red"] .uno-card-face { background: radial-gradient(circle at 30% 25%, var(--uno-red-1), var(--uno-red-2)); }
+    .uno-card[data-color="blue"] .uno-card-face { background: radial-gradient(circle at 30% 25%, var(--uno-blue-1), var(--uno-blue-2)); }
+    .uno-card[data-color="green"] .uno-card-face { background: radial-gradient(circle at 30% 25%, var(--uno-green-1), var(--uno-green-2)); }
+    .uno-card[data-color="yellow"] .uno-card-face { background: radial-gradient(circle at 30% 25%, var(--uno-yellow-1), var(--uno-yellow-2)); }
+    .uno-card[data-color="wild"] .uno-card-face { background: radial-gradient(circle at 30% 25%, var(--uno-wild-1), var(--uno-wild-2)); }
 
-    /* Glossy sheen */
-    .uno-card-face::before {
-      content: "";
-      position: absolute;
-      top: -35%;
-      left: -35%;
-      width: 140%;
-      height: 85%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
-      transform: rotate(-22deg);
-      pointer-events: none;
-    }
-
-    /* Classic Tilted White Oval */
     .uno-oval {
       width: 82%;
       height: 76%;
@@ -498,10 +468,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.22),
-        0 3px 10px rgba(0, 0, 0, 0.25);
-      position: relative;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
     }
 
     .uno-card[data-color="wild"] .uno-oval {
@@ -517,14 +484,9 @@
     .uno-center-symbol {
       transform: rotate(24deg);
       font-weight: 900;
-      font-size: 42px;
+      font-size: 40px;
       line-height: 1;
-      letter-spacing: -0.03em;
       text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
     }
 
     .uno-card[data-color="red"] .uno-center-symbol { color: var(--uno-red-2); }
@@ -534,30 +496,21 @@
     .uno-card[data-color="wild"] .uno-center-symbol {
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 2px #000;
-      font-size: 32px;
+      font-size: 30px;
     }
 
-    /* Corner indices */
     .uno-corner {
       position: absolute;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15px;
       color: #ffffff;
       text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.45);
       line-height: 1;
       z-index: 2;
     }
 
-    .uno-corner.top-left {
-      top: 7px;
-      left: 8px;
-    }
-
-    .uno-corner.bottom-right {
-      bottom: 7px;
-      right: 8px;
-      transform: rotate(180deg);
-    }
+    .uno-corner.top-left { top: 7px; left: 8px; }
+    .uno-corner.bottom-right { bottom: 7px; right: 8px; transform: rotate(180deg); }
 
     .uno-custom-tag {
       position: absolute;
@@ -570,24 +523,17 @@
       font-weight: 900;
       padding: 2px 7px;
       border-radius: 999px;
-      letter-spacing: 0.06em;
       z-index: 3;
       white-space: nowrap;
     }
 
-    /* Playable vs Unplayable states */
     .uno-card.playable {
-      box-shadow:
-        0 0 0 3px var(--accent),
-        0 12px 26px rgba(255, 107, 0, 0.35);
+      box-shadow: 0 0 0 3px var(--accent), 0 12px 26px rgba(255, 107, 0, 0.35);
     }
 
     .uno-card.playable:hover {
       transform: translateY(-18px) scale(1.06);
       z-index: 20;
-      box-shadow:
-        0 0 0 3px #fff,
-        0 20px 36px rgba(255, 107, 0, 0.55);
     }
 
     .uno-card.unplayable {
@@ -595,15 +541,20 @@
       cursor: not-allowed;
     }
 
-    /* Player Hand Fan Container */
     .player-zone {
-      background: rgba(17, 19, 27, 0.85);
+      background: rgba(17, 19, 27, 0.88);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 14px 18px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .player-zone.my-turn {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.22);
     }
 
     .player-toolbar {
@@ -618,31 +569,14 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 22px 12px 6px;
+      padding: 20px 12px 6px;
       overflow-x: auto;
-      min-height: 190px;
+      min-height: 185px;
     }
 
-    .hand-scroll .uno-card {
-      margin-left: -24px;
-    }
+    .hand-scroll .uno-card { margin-left: -24px; }
+    .hand-scroll .uno-card:first-child { margin-left: 0; }
 
-    .hand-scroll .uno-card:first-child {
-      margin-left: 0;
-    }
-
-    @media (max-width: 640px) {
-      .hand-scroll {
-        justify-content: flex-start;
-      }
-      .hand-scroll .uno-card {
-        width: 88px;
-        height: 132px;
-        margin-left: -18px;
-      }
-    }
-
-    /* Sidebar Log & Active Rules */
     .sidebar {
       padding: 18px;
       display: flex;
@@ -678,7 +612,7 @@
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 12px;
-      max-height: 440px;
+      max-height: 430px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -693,11 +627,8 @@
       line-height: 1.35;
     }
 
-    .log-entry strong {
-      color: var(--text-primary);
-    }
+    .log-entry strong { color: var(--text-primary); }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -710,9 +641,7 @@
       z-index: 80;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-card {
       max-width: 680px;
@@ -751,15 +680,8 @@
       border-color: rgba(255, 107, 0, 0.4);
     }
 
-    .tab-pane {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tab-pane.active {
-      display: flex;
-    }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.active { display: flex; }
 
     .setting-item {
       background: var(--bg-card-ui);
@@ -773,35 +695,11 @@
       font-size: 13px;
     }
 
-    .setting-desc {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .setting-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Toggle Switch */
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: #2b3144;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #2b3144; border-radius: 999px; cursor: pointer; transition: 0.2s; }
     .slider::before {
       content: "";
       position: absolute;
@@ -813,14 +711,8 @@
       border-radius: 50%;
       transition: 0.2s;
     }
-
-    .switch input:checked + .slider {
-      background: var(--accent);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
 
     select, input[type="text"], input[type="number"] {
       background: var(--bg-void);
@@ -831,12 +723,7 @@
       font-size: 13px;
     }
 
-    .color-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .color-pick-btn {
       height: 64px;
       border-radius: var(--radius-md);
@@ -844,11 +731,6 @@
       font-weight: 900;
       font-size: 15px;
       cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .color-pick-btn:hover {
-      transform: scale(1.04);
     }
   </style>
 </head>
@@ -860,6 +742,7 @@
     </div>
 
     <div class="nav-actions">
+      <button class="btn" id="btnPauseBots">Pausar Bots</button>
       <button class="btn" id="btnSoundToggle">Som: ON</button>
       <button class="btn" id="btnOpenRules">Opções e Regras</button>
       <button class="btn btn-primary" id="btnNewMatch">Nova Partida</button>
@@ -867,22 +750,23 @@
   </header>
 
   <main class="workspace">
-    <!-- Mesa de Jogo -->
     <section class="halftone-box arena">
-      <!-- Oponentes -->
       <div class="opponents-bar" id="opponentsBar"></div>
 
-      <!-- Centro da Mesa -->
-      <div class="table-center">
-        <div class="direction-ring" id="directionRing"></div>
+      <div class="action-ticker">
+        <div>
+          <span class="ticker-tag">Último lance</span>
+          <span id="lastActionText" style="margin-left:8px;">Aguardando início...</span>
+        </div>
+        <span id="botSpeedLabel" style="font-size:11px; color:var(--text-secondary);">Ritmo: Normal (1.2s)</span>
+      </div>
 
+      <div class="table-center">
         <button class="deck-stack" id="btnDrawDeck" title="Comprar carta do monte">
           <div class="deck-layer"></div>
           <div class="deck-layer"></div>
           <div class="deck-layer">
-            <div class="deck-oval">
-              <span>K-UNO</span>
-            </div>
+            <div class="deck-oval"><span>K-UNO</span></div>
           </div>
           <span class="deck-count-tag" id="deckCountTag">Monte: 0</span>
         </button>
@@ -906,12 +790,12 @@
         </div>
       </div>
 
-      <!-- Mão do Jogador -->
-      <div class="player-zone">
+      <div class="player-zone" id="playerZone">
         <div class="player-toolbar">
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <strong>Sua Mão</strong>
             <span class="rule-chip on" id="handCountBadge">0 cartas</span>
+            <span class="turn-badge" id="myTurnBadge" style="display:none; margin-top:0;">SEU TURNO</span>
           </div>
 
           <div style="display:flex; gap:10px; align-items:center;">
@@ -926,7 +810,6 @@
       </div>
     </section>
 
-    <!-- Painel Lateral -->
     <aside class="halftone-box sidebar">
       <div>
         <strong style="font-size:14px;">Regras Ativas na Sala</strong>
@@ -949,13 +832,24 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tabStacking">Empilhamento & Fluxo</button>
+        <button class="tab-btn active" data-tab="tabStacking">Empilhamento & Ritmo</button>
         <button class="tab-btn" data-tab="tabOverrides">Alterar Cartas</button>
         <button class="tab-btn" data-tab="tabCustomCards">Criar Cartas</button>
       </div>
 
-      <!-- Aba 1: Empilhamento e Fluxo -->
       <div class="tab-pane active" id="tabStacking">
+        <div class="setting-item">
+          <div>
+            <strong>Ritmo dos Bots</strong>
+            <div class="setting-desc">Ajuste o tempo entre as jogadas dos oponentes para acompanhar melhor.</div>
+          </div>
+          <select id="optBotDelay">
+            <option value="1800">Calmo (1.8s)</option>
+            <option value="1200" selected>Normal (1.2s)</option>
+            <option value="750">Rápido (0.75s)</option>
+          </select>
+        </div>
+
         <div class="setting-item">
           <div>
             <strong>Empilhar +2 sobre +2</strong>
@@ -1010,14 +904,13 @@
             <div class="setting-desc">Escolha entre 1 e 3 adversários na mesa.</div>
           </div>
           <select id="optBotCount">
-            <option value="2">2 Bots (3 Jogadores)</option>
-            <option value="3" selected>3 Bots (4 Jogadores)</option>
+            <option value="2" selected>2 Bots (3 Jogadores)</option>
+            <option value="3">3 Bots (4 Jogadores)</option>
             <option value="1">1 Bot (Duelo 1v1)</option>
           </select>
         </div>
       </div>
 
-      <!-- Aba 2: Alterar função de cartas -->
       <div class="tab-pane" id="tabOverrides">
         <div class="setting-item">
           <div>
@@ -1044,7 +937,6 @@
         </div>
       </div>
 
-      <!-- Aba 3: Criar Cartas Customizadas -->
       <div class="tab-pane" id="tabCustomCards">
         <div class="setting-item" style="flex-wrap:wrap;">
           <input type="text" id="customName" placeholder="Nome (ex: Tsunami)" style="flex:1; min-width:140px;" />
@@ -1061,7 +953,7 @@
             <option value="skip_all">Pula todos (joga de novo)</option>
             <option value="swap_lowest">Troca mão com quem tem menos cartas</option>
           </select>
-          <input type="number" id="customCopies" value="2" min="1" max="6" style="width:66px;" title="Cópias no baralho" />
+          <input type="number" id="customCopies" value="2" min="1" max="6" style="width:66px;" />
           <button class="btn btn-primary" id="btnAddCustomCard">Criar</button>
         </div>
 
@@ -1089,10 +981,8 @@
   </div>
 
   <script>
-    /* ==========================================================
-       WEB AUDIO SYNTH (EFEITOS SONOROS SEM ARQUIVOS EXTERNOS)
-    ========================================================== */
     let soundEnabled = true;
+    let botsPaused = false;
     let audioCtx = null;
 
     function playTone(freq, duration = 0.09, type = "triangle", gainVal = 0.08) {
@@ -1120,9 +1010,6 @@
       win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, "triangle", 0.1), i * 100)); }
     };
 
-    /* ==========================================================
-       CONFIGURAÇÃO & ESTADO DO JOGO
-    ========================================================== */
     const COLORS = ["red", "blue", "green", "yellow"];
     const COLOR_META = {
       red: { label: "Vermelho", bg: "var(--uno-red-1)", fg: "#fff" },
@@ -1133,13 +1020,14 @@
     };
 
     let rules = {
+      botDelayMs: 1200,
       stack2on2: true,
       stack4on4: true,
       stack2on4: true,
       stack4on2: true,
       zeroRotate: false,
       sevenSwap: false,
-      botCount: 3,
+      botCount: 2,
       reverseRole: "reverse",
       skipRole: "skip",
       customCards: [
@@ -1154,6 +1042,11 @@
 
     function uid() {
       return "kpx_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    function setLastAction(text) {
+      const el = document.getElementById("lastActionText");
+      if (el) el.innerHTML = text;
     }
 
     function addLog(htmlText) {
@@ -1243,7 +1136,6 @@
       const topEff = getEffectiveValue(top);
       const cardEff = getEffectiveValue(card);
 
-      // Empilhamento (+2 sobre +4, +4 sobre +2, +2 sobre +2, +4 sobre +4)
       if (state.pendingDraw > 0) {
         if (state.pendingDrawSource === "draw2") {
           if (cardEff === "draw2" && rules.stack2on2) return true;
@@ -1293,12 +1185,12 @@
 
     function initGame() {
       if (botTimer) clearTimeout(botTimer);
+      botsPaused = false;
+      document.getElementById("btnPauseBots").textContent = "Pausar Bots";
       document.getElementById("logFeed").innerHTML = "";
 
       const botNames = ["Galo Bot", "Pixel Bot", "Vortex AI"];
-      const players = [
-        { id: "p0", name: "Você", isBot: false, hand: [], saidUno: false }
-      ];
+      const players = [{ id: "p0", name: "Você", isBot: false, hand: [], saidUno: false }];
 
       for (let i = 0; i < rules.botCount; i++) {
         players.push({
@@ -1323,9 +1215,7 @@
         winner: null
       };
 
-      for (const p of players) {
-        p.hand = drawFromDeck(7);
-      }
+      for (const p of players) p.hand = drawFromDeck(7);
 
       let firstCard = drawFromDeck(1)[0];
       while (firstCard && firstCard.color === "wild") {
@@ -1335,7 +1225,9 @@
 
       state.discard = [firstCard];
       state.activeColor = firstCard.color;
-      addLog(`Partida iniciada! Carta inicial: <strong>${firstCard.customLabel || firstCard.center}</strong> (${COLOR_META[firstCard.color].label}).`);
+      const msg = `Partida iniciada — Carta inicial: <strong>${firstCard.customLabel || firstCard.center}</strong> (${COLOR_META[firstCard.color].label}).`;
+      setLastAction(msg);
+      addLog(msg);
       render();
     }
 
@@ -1363,7 +1255,7 @@
         const temp = state.players[playerIndex].hand;
         state.players[playerIndex].hand = state.players[targetIdx].hand;
         state.players[targetIdx].hand = temp;
-        addLog(`⇄ <strong>Troca de mão:</strong> ${state.players[playerIndex].name} trocou de cartas com <strong>${state.players[targetIdx].name}</strong>!`);
+        addLog(`⇄ <strong>Troca:</strong> ${state.players[playerIndex].name} trocou de mão com <strong>${state.players[targetIdx].name}</strong>!`);
       }
     }
 
@@ -1372,11 +1264,10 @@
       const idx = player.hand.findIndex(c => c.id === cardId);
       if (idx === -1) return;
 
-      // Penalidade se o jogador humano jogou a penúltima carta sem apertar UNO antes
       if (playerIndex === 0 && player.hand.length === 2 && !player.saidUno) {
         const penalty = drawFromDeck(2);
         player.hand.push(...penalty);
-        addLog(`⚠️ Você não apertou <strong>UNO!</strong> antes de jogar e recebeu +2 cartas!`);
+        addLog(`⚠️ Você jogou sem apertar <strong>UNO!</strong> antes e comprou +2 cartas.`);
       }
 
       const [card] = player.hand.splice(idx, 1);
@@ -1388,7 +1279,9 @@
       if (player.hand.length === 0) {
         state.winner = player.name;
         SFX.win();
-        addLog(`🏆 <strong>${player.name}</strong> zerou a mão e venceu a partida!`);
+        const winMsg = `🏆 <strong>${player.name}</strong> venceu a partida!`;
+        setLastAction(winMsg);
+        addLog(winMsg);
         render();
         return;
       }
@@ -1396,30 +1289,31 @@
       const eff = getEffectiveValue(card);
       state.activeColor = card.color === "wild" ? (chosenColor || "red") : card.color;
       const cardName = card.customLabel || card.center;
-
-      addLog(`<strong>${player.name}</strong> jogou <strong>[${cardName}]</strong> (${COLOR_META[state.activeColor].label})`);
+      let summary = `<strong>${player.name}</strong> jogou <strong>[${cardName}]</strong> (${COLOR_META[state.activeColor].label})`;
 
       let steps = 1;
 
       if (eff === "draw2") {
         state.pendingDraw += 2;
         state.pendingDrawSource = "draw2";
+        summary += ` • Acúmulo: <strong>+${state.pendingDraw}</strong>`;
         SFX.stackAlert();
       } else if (eff === "wild_draw4") {
         state.pendingDraw += 4;
         state.pendingDrawSource = "wild_draw4";
+        summary += ` • Acúmulo: <strong>+${state.pendingDraw}</strong>`;
         SFX.stackAlert();
       } else if (eff === "skip") {
         steps = 2;
+        summary += ` • Próximo pulado`;
         SFX.playCard();
-        addLog(`⊘ Próximo jogador foi pulado!`);
       } else if (eff === "reverse") {
         SFX.playCard();
         if (state.players.length === 2) {
           steps = 2;
         } else {
           state.direction *= -1;
-          addLog(`⇄ Sentido invertido!`);
+          summary += ` • Sentido invertido`;
         }
       } else if (card.type === "custom") {
         SFX.stackAlert();
@@ -1427,15 +1321,15 @@
           const target = state.players[nextPlayerIndex(1)];
           target.hand.push(...drawFromDeck(3));
           steps = 2;
-          addLog(`🌊 <strong>${target.name}</strong> comprou +3 cartas por ${cardName}!`);
+          summary += ` • <strong>${target.name}</strong> levou +3`;
         } else if (card.value === "all_draw1") {
           state.players.forEach((p, i) => {
             if (i !== playerIndex) p.hand.push(...drawFromDeck(1));
           });
-          addLog(`💥 Todos os oponentes compraram +1 carta!`);
+          summary += ` • Outros compraram +1`;
         } else if (card.value === "skip_all") {
           steps = 0;
-          addLog(`⚡ <strong>${player.name}</strong> pulou todos e joga de novo!`);
+          summary += ` • Joga de novo`;
         } else if (card.value === "swap_lowest") {
           swapWithLowestHand(playerIndex);
         }
@@ -1445,12 +1339,13 @@
         if (card.value === "7" && rules.sevenSwap) swapWithLowestHand(playerIndex);
       }
 
-      // Bot grita UNO automaticamente (80% de chance)
       if (player.isBot && player.hand.length === 1 && Math.random() < 0.8) {
         player.saidUno = true;
         addLog(`🔥 <strong>${player.name}</strong> gritou UNO!`);
       }
 
+      setLastAction(summary);
+      addLog(summary);
       state.turnIndex = nextPlayerIndex(steps);
       render();
       scheduleBotTurn();
@@ -1459,21 +1354,24 @@
     function handleDrawAction(playerIndex) {
       if (!state || state.winner) return;
       const player = state.players[playerIndex];
+      let summary = "";
 
       if (state.pendingDraw > 0) {
         const drawn = drawFromDeck(state.pendingDraw);
         player.hand.push(...drawn);
-        addLog(`📥 <strong>${player.name}</strong> absorveu o acúmulo e comprou <strong>+${state.pendingDraw}</strong> cartas!`);
+        summary = `📥 <strong>${player.name}</strong> comprou <strong>+${state.pendingDraw}</strong> cartas acumuladas.`;
         state.pendingDraw = 0;
         state.pendingDrawSource = null;
       } else {
         const drawn = drawFromDeck(1);
         player.hand.push(...drawn);
-        addLog(`<strong>${player.name}</strong> comprou 1 carta.`);
+        summary = `<strong>${player.name}</strong> comprou 1 carta e passou a vez.`;
       }
 
       SFX.drawCard();
       player.saidUno = false;
+      setLastAction(summary);
+      addLog(summary);
       state.turnIndex = nextPlayerIndex(1);
       render();
       scheduleBotTurn();
@@ -1488,16 +1386,16 @@
     }
 
     function scheduleBotTurn() {
-      if (!state || state.winner) return;
+      if (botTimer) clearTimeout(botTimer);
+      if (!state || state.winner || botsPaused) return;
       const current = state.players[state.turnIndex];
       if (!current || !current.isBot) return;
 
       botTimer = setTimeout(() => {
-        if (!state || state.winner || state.turnIndex === 0) return;
+        if (!state || state.winner || state.turnIndex === 0 || botsPaused) return;
         const validCards = current.hand.filter(c => canPlayCard(c));
 
         if (validCards.length > 0) {
-          // IA prioriza cartas não-coringa primeiro, deixando coringas pro final
           validCards.sort((a, b) => (a.color === "wild" ? 1 : 0) - (b.color === "wild" ? 1 : 0));
           const chosen = validCards[0];
           const color = chooseBestColorForBot(current);
@@ -1505,7 +1403,7 @@
         } else {
           handleDrawAction(state.turnIndex);
         }
-      }, 750);
+      }, rules.botDelayMs);
     }
 
     function renderRulesChips() {
@@ -1529,8 +1427,10 @@
 
     function render() {
       renderRulesChips();
+      document.getElementById("botSpeedLabel").textContent = botsPaused
+        ? "Bots: Pausados"
+        : `Ritmo: ${(rules.botDelayMs / 1000).toFixed(2).replace(/\.00$/, "")}s`;
 
-      // Oponentes
       const oppBar = document.getElementById("opponentsBar");
       oppBar.innerHTML = "";
       state.players.slice(1).forEach((bot, idx) => {
@@ -1548,6 +1448,7 @@
             <div>
               <div style="font-weight:800; font-size:13px;">${bot.name}</div>
               <div style="font-size:11px; color:var(--text-secondary);">${bot.hand.length} cartas ${bot.saidUno ? "• <strong style='color:var(--accent)'>UNO!</strong>" : ""}</div>
+              ${isTurn ? '<span class="turn-badge">JOGANDO AGORA</span>' : ""}
             </div>
           </div>
           <div class="mini-cards-fan">${miniCards}</div>
@@ -1555,15 +1456,13 @@
         oppBar.appendChild(seat);
       });
 
-      // Botão de pegar bot sem UNO
       const vulnerableBot = state.players.slice(1).find(b => b.hand.length === 1 && !b.saidUno);
-      const btnCatch = document.getElementById("btnCatchUno");
-      btnCatch.style.display = vulnerableBot && !state.winner ? "inline-flex" : "none";
+      document.getElementById("btnCatchUno").style.display = vulnerableBot && !state.winner ? "inline-flex" : "none";
 
-      // Monte & Descarte
       document.getElementById("deckCountTag").textContent = `Monte: ${state.deck.length}`;
+      const isMyTurn = state.turnIndex === 0 && !state.winner;
       const btnDraw = document.getElementById("btnDrawDeck");
-      btnDraw.disabled = state.turnIndex !== 0 || !!state.winner;
+      btnDraw.disabled = !isMyTurn;
 
       const discardSlot = document.getElementById("discardSlot");
       discardSlot.innerHTML = "";
@@ -1575,7 +1474,6 @@
         discardSlot.appendChild(cardEl);
       }
 
-      // HUD
       const currentPlayer = state.players[state.turnIndex];
       document.getElementById("hudTurn").textContent = state.winner ? `🏆 ${state.winner}` : currentPlayer.name;
 
@@ -1595,7 +1493,9 @@
         stackBox.style.display = "none";
       }
 
-      // Mão do jogador
+      document.getElementById("playerZone").classList.toggle("my-turn", isMyTurn);
+      document.getElementById("myTurnBadge").style.display = isMyTurn ? "inline-block" : "none";
+
       const me = state.players[0];
       document.getElementById("handCountBadge").textContent = `${me.hand.length} ${me.hand.length === 1 ? "carta" : "cartas"}`;
 
@@ -1608,7 +1508,7 @@
       const total = me.hand.length;
 
       me.hand.forEach((card, i) => {
-        const isPlayable = state.turnIndex === 0 && canPlayCard(card);
+        const isPlayable = isMyTurn && canPlayCard(card);
         const spread = total > 1 ? ((i - (total - 1) / 2) * Math.min(3.2, 24 / total)) : 0;
         const cardEl = createCardElement(card, {
           playable: isPlayable,
@@ -1658,9 +1558,13 @@
       });
     }
 
-    /* ==========================================================
-       EVENT LISTENERS
-    ========================================================== */
+    document.getElementById("btnPauseBots").addEventListener("click", (e) => {
+      botsPaused = !botsPaused;
+      e.target.textContent = botsPaused ? "Retomar Bots" : "Pausar Bots";
+      render();
+      if (!botsPaused) scheduleBotTurn();
+    });
+
     document.getElementById("btnSoundToggle").addEventListener("click", (e) => {
       soundEnabled = !soundEnabled;
       e.target.textContent = `Som: ${soundEnabled ? "ON" : "OFF"}`;
@@ -1700,7 +1604,6 @@
       });
     });
 
-    // Tabs do Modal de Regras
     document.querySelectorAll(".tab-btn").forEach(tab => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
@@ -1711,6 +1614,7 @@
     });
 
     document.getElementById("btnOpenRules").addEventListener("click", () => {
+      document.getElementById("optBotDelay").value = String(rules.botDelayMs);
       document.getElementById("optStack2on2").checked = rules.stack2on2;
       document.getElementById("optStack4on4").checked = rules.stack4on4;
       document.getElementById("optStack2on4").checked = rules.stack2on4;
@@ -1744,13 +1648,14 @@
 
     document.getElementById("btnSaveRules").addEventListener("click", () => {
       rules = {
+        botDelayMs: Number(document.getElementById("optBotDelay").value) || 1200,
         stack2on2: document.getElementById("optStack2on2").checked,
         stack4on4: document.getElementById("optStack4on4").checked,
         stack2on4: document.getElementById("optStack2on4").checked,
         stack4on2: document.getElementById("optStack4on2").checked,
         zeroRotate: document.getElementById("optZeroRotate").checked,
         sevenSwap: document.getElementById("optSevenSwap").checked,
-        botCount: Number(document.getElementById("optBotCount").value) || 3,
+        botCount: Number(document.getElementById("optBotCount").value) || 2,
         reverseRole: document.getElementById("optReverseRole").value,
         skipRole: document.getElementById("optSkipRole").value,
         customCards: draftCustomCards.map(c => ({ ...c }))
