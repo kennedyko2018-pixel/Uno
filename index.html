@@ -44,7 +44,6 @@
       z-index: 1;
     }
 
-    /* Halftone overlay sutil */
     .halftone-panel {
       position: relative;
       background: var(--bg-panel);
@@ -69,7 +68,6 @@
       z-index: 1;
     }
 
-    /* Barra Superior K-Pixel Lab */
     .topbar {
       position: fixed;
       top: 12px;
@@ -143,27 +141,25 @@
       box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
     }
 
-    /* Faixa Flutuante de Notificação no Topo */
+    /* Alinhado à esquerda para não tampar a Prima Sofia no centro */
     .notification-banner {
       position: fixed;
       top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 16px;
       z-index: 25;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       border-left: 4px solid var(--accent);
-      max-width: 92vw;
+      max-width: min(440px, 60vw);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Etiquetas Flutuantes 3D dos Primos */
     .labels-3d-layer {
       position: fixed;
       inset: 0;
@@ -183,7 +179,7 @@
       gap: 7px;
       font-size: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease;
       white-space: nowrap;
     }
 
@@ -222,17 +218,16 @@
       to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
-    /* Placa Entalhada em Madeira sobre a Mesa (HUD) */
     .wood-table-hud {
       position: fixed;
-      right: 18px;
-      top: 126px;
+      right: 16px;
+      top: 72px;
       z-index: 25;
       background: linear-gradient(180deg, #4b3120 0%, #2f1d12 100%);
       border: 2px solid #6b4730;
       border-radius: var(--radius-md);
       padding: 12px 16px;
-      min-width: 215px;
+      min-width: 210px;
       box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.65),
         inset 0 1px 2px rgba(255, 220, 180, 0.25);
@@ -280,7 +275,6 @@
       animation: pulseUno 0.7s infinite alternate;
     }
 
-    /* Área de Controle Inferior de "Você" na Mesa */
     .my-desk-dock {
       position: fixed;
       bottom: 14px;
@@ -341,11 +335,11 @@
 
     .card-hover-tooltip {
       position: fixed;
-      bottom: 195px;
+      bottom: 205px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 26;
-      background: rgba(17, 19, 27, 0.92);
+      background: rgba(17, 19, 27, 0.94);
       border: 1px solid var(--accent);
       color: var(--text-main);
       padding: 6px 14px;
@@ -356,7 +350,6 @@
       display: none;
     }
 
-    /* Modais */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -463,10 +456,8 @@
   </style>
 </head>
 <body>
-  <!-- Canvas WebGL 3D -->
   <div id="sceneContainer"></div>
 
-  <!-- Barra Superior -->
   <header class="halftone-panel topbar">
     <div class="brand">
       <span class="brand-pill">K-PIXEL LAB</span>
@@ -481,13 +472,11 @@
     </div>
   </header>
 
-  <!-- Notificação Flutuante no Topo -->
   <div class="halftone-panel notification-banner" id="topNotification">
     <span class="brand-pill" style="font-size:10px;">MESA</span>
     <span id="notificationText">Rodada começou — Carta inicial: 4 Amarelo.</span>
   </div>
 
-  <!-- Placa Entalhada em Madeira sobre a Mesa -->
   <aside class="wood-table-hud">
     <div class="wood-hud-title">Placar da Mesa</div>
     <div class="wood-row">
@@ -509,18 +498,14 @@
     <div id="hudStackAlert" class="stack-alert-3d" style="display:none;"></div>
   </aside>
 
-  <!-- Etiquetas 3D dos Primos (projetadas sobre a cabeça de cada personagem 3D) -->
   <div class="labels-3d-layer" id="labels3dLayer"></div>
-
-  <!-- Tooltip ao passar o mouse nas suas cartas 3D -->
   <div class="card-hover-tooltip" id="cardTooltip"></div>
 
-  <!-- Área Inferior de "Você" -->
   <div class="my-desk-dock">
     <div class="halftone-panel my-status-card" id="myStatusCard">
       <div>
         <div style="font-weight:900; font-size:14px;">Você <span id="myTurnIndicator" class="brand-pill" style="margin-left:6px;">SUA VEZ</span></div>
-        <div style="font-size:12px; color:var(--text-muted);" id="myHandCountLabel">7 cartas na mão • Clique numa carta 3D ou no monte</div>
+        <div style="font-size:12px; color:var(--text-muted);" id="myHandCountLabel">7 cartas na mão</div>
       </div>
     </div>
 
@@ -531,7 +516,7 @@
     </div>
   </div>
 
-  <!-- Modal de Opções e Regras Alternativas -->
+  <!-- Modal de Opções e Regras -->
   <div class="modal-overlay" id="rulesModal">
     <div class="halftone-panel modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -676,9 +661,6 @@
   </div>
 
   <script>
-    /* ==========================================================
-       ÁUDIO SINTETIZADO (SEM ARQUIVOS EXTERNOS)
-    ========================================================== */
     let soundEnabled = true;
     let botsPaused = false;
     let audioCtx = null;
@@ -720,9 +702,6 @@
       }
     };
 
-    /* ==========================================================
-       TEXTURAS PROCEDURAIS PARA CARTAS UNO & MATERIAIS 3D
-    ========================================================== */
     const cardTextureCache = new Map();
 
     function createUnoCardTexture(card) {
@@ -734,7 +713,6 @@
       canvas.height = 384;
       const ctx = canvas.getContext("2d");
 
-      // Fundo branco da carta com cantos arredondados
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, 0, 0, 256, 384, 28, true, false);
 
@@ -753,7 +731,6 @@
       ctx.fillStyle = grad;
       roundRect(ctx, 12, 12, 232, 360, 20, true, false);
 
-      // Oval central inclinado
       ctx.save();
       ctx.translate(128, 192);
       ctx.rotate(-0.42);
@@ -785,7 +762,6 @@
       }
       ctx.restore();
 
-      // Símbolo central
       ctx.save();
       ctx.translate(128, 196);
       ctx.font = "900 96px Inter, Arial, sans-serif";
@@ -811,7 +787,6 @@
       ctx.fillText(card.center, 0, 0);
       ctx.restore();
 
-      // Índices dos cantos
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 36px Inter, Arial, sans-serif";
       ctx.textAlign = "left";
@@ -879,15 +854,14 @@
       canvas.width = 512;
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#5c3b24";
+      ctx.fillStyle = "#613e26";
       ctx.fillRect(0, 0, 512, 512);
 
       for (let y = 0; y < 512; y += 8) {
-        ctx.fillStyle = y % 16 === 0 ? "rgba(38, 22, 12, 0.28)" : "rgba(128, 86, 54, 0.22)";
+        ctx.fillStyle = y % 16 === 0 ? "rgba(38, 22, 12, 0.25)" : "rgba(135, 92, 58, 0.2)";
         ctx.fillRect(0, y, 512, 4);
       }
-      // Veios rústicos
-      ctx.strokeStyle = "rgba(32, 18, 9, 0.25)";
+      ctx.strokeStyle = "rgba(32, 18, 9, 0.24)";
       ctx.lineWidth = 2;
       for (let i = 0; i < 45; i++) {
         ctx.beginPath();
@@ -938,9 +912,6 @@
       if (stroke) ctx.stroke();
     }
 
-    /* ==========================================================
-       CENA 3D (CASA DE VÓ, PRIMOS 3D, MESA RÚSTICA E MÃOS)
-    ========================================================== */
     let scene, camera, renderer, raycaster, mouse;
     let deckMeshGroup, discardMeshGroup, playerHandGroup, firstPersonHandsGroup;
     let cousin3DObjects = [];
@@ -953,13 +924,12 @@
     function init3DScene() {
       const container = document.getElementById("sceneContainer");
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x1b1511);
-      scene.fog = new THREE.FogExp2(0x1b1511, 0.032);
+      scene.background = new THREE.Color(0x1f1813);
+      scene.fog = new THREE.FogExp2(0x1f1813, 0.028);
 
-      camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 60);
-      // Câmera em primeira pessoa sentado na cadeira de "Você"
-      camera.position.set(0, 4.15, 5.15);
-      camera.lookAt(0, 1.35, -0.4);
+      camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 60);
+      camera.position.set(0, 4.35, 5.45);
+      camera.lookAt(0, 1.35, -0.5);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -971,19 +941,18 @@
       raycaster = new THREE.Raycaster();
       mouse = new THREE.Vector2();
 
-      // Iluminação quente de casa de vó + luz natural entrando pela janela
-      const hemiLight = new THREE.HemisphereLight(0xfff1dc, 0x3a281d, 0.85);
+      const hemiLight = new THREE.HemisphereLight(0xfff3e0, 0x3d2a1f, 0.9);
       scene.add(hemiLight);
 
-      const windowSunLight = new THREE.DirectionalLight(0xffe6c2, 1.15);
+      const windowSunLight = new THREE.DirectionalLight(0xffe8c6, 1.15);
       windowSunLight.position.set(-4.5, 7.5, -5.5);
       windowSunLight.castShadow = true;
       windowSunLight.shadow.mapSize.width = 1024;
       windowSunLight.shadow.mapSize.height = 1024;
       scene.add(windowSunLight);
 
-      const warmLampLight = new THREE.PointLight(0xff9d47, 0.75, 18);
-      warmLampLight.position.set(0, 5.4, 0.5);
+      const warmLampLight = new THREE.PointLight(0xffa452, 0.78, 18);
+      warmLampLight.position.set(0, 5.4, 0.6);
       scene.add(warmLampLight);
 
       buildGrandmaRoomEnvironment();
@@ -1000,7 +969,6 @@
     function buildGrandmaRoomEnvironment() {
       const woodTex = createWoodTexture();
 
-      // Piso de madeira da sala
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(30, 30),
         new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.85 })
@@ -1009,8 +977,7 @@
       floor.receiveShadow = true;
       scene.add(floor);
 
-      // Paredes aconchegantes creme/bege quente
-      const wallMat = new THREE.MeshStandardMaterial({ color: 0x5c4938, roughness: 0.9 });
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x634f3d, roughness: 0.9 });
       const backWall = new THREE.Mesh(new THREE.PlaneGeometry(26, 12), wallMat);
       backWall.position.set(0, 5.5, -8.5);
       scene.add(backWall);
@@ -1025,7 +992,7 @@
       rightWall.position.set(10, 5.5, 0);
       scene.add(rightWall);
 
-      // Janela com luz natural suave ao fundo esquerdo
+      // Janela com luz natural
       const windowFrame = new THREE.Mesh(
         new THREE.BoxGeometry(3.4, 3.2, 0.2),
         new THREE.MeshStandardMaterial({ color: 0x3d2719 })
@@ -1035,12 +1002,12 @@
 
       const windowGlass = new THREE.Mesh(
         new THREE.PlaneGeometry(3.0, 2.8),
-        new THREE.MeshBasicMaterial({ color: 0xfff3db })
+        new THREE.MeshBasicMaterial({ color: 0xfff5e0 })
       );
       windowGlass.position.set(-4.2, 4.4, -8.26);
       scene.add(windowGlass);
 
-      // Prateleira com itens de família ao fundo direito
+      // Prateleira com itens de família
       const shelf = new THREE.Mesh(
         new THREE.BoxGeometry(3.8, 0.16, 0.65),
         new THREE.MeshStandardMaterial({ map: woodTex })
@@ -1048,7 +1015,6 @@
       shelf.position.set(3.8, 4.3, -8.1);
       scene.add(shelf);
 
-      // Porta-retratos e vasinho na prateleira
       const frame1 = new THREE.Mesh(
         new THREE.BoxGeometry(0.55, 0.7, 0.08),
         new THREE.MeshStandardMaterial({ color: 0xd49b4b })
@@ -1074,31 +1040,29 @@
     function buildRusticTableAndProps() {
       const woodTex = createWoodTexture();
 
-      // Tampo da mesa de madeira rústica
       const tableTop = new THREE.Mesh(
         new THREE.BoxGeometry(7.6, 0.28, 5.2),
         new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72, metalness: 0.05 })
       );
-      tableTop.position.set(0, 1.35, -0.3);
+      tableTop.position.set(0, 1.35, -0.35);
       tableTop.receiveShadow = true;
       tableTop.castShadow = true;
       scene.add(tableTop);
 
-      // Pernas da mesa
       const legGeo = new THREE.BoxGeometry(0.28, 1.35, 0.28);
       const legMat = new THREE.MeshStandardMaterial({ color: 0x3a2416 });
       [
-        [-3.4, 0.67, -2.5],
-        [3.4, 0.67, -2.5],
-        [-3.4, 0.67, 1.9],
-        [3.4, 0.67, 1.9]
+        [-3.4, 0.67, -2.55],
+        [3.4, 0.67, -2.55],
+        [-3.4, 0.67, 1.85],
+        [3.4, 0.67, 1.85]
       ].forEach(([x, y, z]) => {
         const leg = new THREE.Mesh(legGeo, legMat);
         leg.position.set(x, y, z);
         scene.add(leg);
       });
 
-      // Toalha de renda no centro-canto da mesa
+      // Toalha de renda e jarra de água
       const doily = new THREE.Mesh(
         new THREE.CircleGeometry(1.05, 32),
         new THREE.MeshStandardMaterial({
@@ -1108,10 +1072,9 @@
         })
       );
       doily.rotation.x = -Math.PI / 2;
-      doily.position.set(-2.35, 1.501, -1.65);
+      doily.position.set(-2.35, 1.501, -1.7);
       scene.add(doily);
 
-      // Jarra de água sobre a toalha de renda
       const pitcherGlass = new THREE.Mesh(
         new THREE.CylinderGeometry(0.28, 0.24, 0.72, 20),
         new THREE.MeshStandardMaterial({
@@ -1121,7 +1084,7 @@
           roughness: 0.15
         })
       );
-      pitcherGlass.position.set(-2.35, 1.86, -1.65);
+      pitcherGlass.position.set(-2.35, 1.86, -1.7);
       scene.add(pitcherGlass);
 
       const waterFill = new THREE.Mesh(
@@ -1132,16 +1095,15 @@
           opacity: 0.65
         })
       );
-      waterFill.position.set(-2.35, 1.74, -1.65);
+      waterFill.position.set(-2.35, 1.74, -1.7);
       scene.add(waterFill);
 
-      // Grupos 3D do Monte de Compra e Descarte no centro da mesa
       deckMeshGroup = new THREE.Group();
-      deckMeshGroup.position.set(-0.78, 1.51, -0.35);
+      deckMeshGroup.position.set(-0.78, 1.51, -0.45);
       scene.add(deckMeshGroup);
 
       discardMeshGroup = new THREE.Group();
-      discardMeshGroup.position.set(0.78, 1.51, -0.35);
+      discardMeshGroup.position.set(0.78, 1.51, -0.45);
       scene.add(discardMeshGroup);
     }
 
@@ -1153,91 +1115,101 @@
       const skinMat = new THREE.MeshStandardMaterial({ color: config.skin, roughness: 0.65 });
       const shirtMat = new THREE.MeshStandardMaterial({ color: config.shirt, roughness: 0.75 });
 
-      // Tronco
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.15, 18), shirtMat);
-      torso.position.y = 0.58;
+      // Tronco com ombros arredondados e pescoço
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.48, 1.05, 20), shirtMat);
+      torso.position.y = 0.54;
       torso.castShadow = true;
       root.add(torso);
 
+      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), shirtMat);
+      shoulders.scale.set(1.06, 0.52, 0.92);
+      shoulders.position.y = 1.02;
+      root.add(shoulders);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.24, 14), skinMat);
+      neck.position.y = 1.24;
+      root.add(neck);
+
       // Cabeça
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 22), skinMat);
-      head.position.y = 1.48;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), skinMat);
+      head.position.y = 1.54;
       head.castShadow = true;
       root.add(head);
 
-      // Olhos e sorriso amigável
+      // Olhos e sorriso
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x161822 });
-      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), eyeMat);
-      leftEye.position.set(-0.12, 1.52, 0.32);
-      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), eyeMat);
-      rightEye.position.set(0.12, 1.52, 0.32);
+      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeMat);
+      leftEye.position.set(-0.12, 1.58, 0.31);
+      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeMat);
+      rightEye.position.set(0.12, 1.58, 0.31);
       root.add(leftEye, rightEye);
 
       const smile = new THREE.Mesh(
-        new THREE.TorusGeometry(0.09, 0.018, 8, 16, Math.PI),
+        new THREE.TorusGeometry(0.085, 0.017, 8, 16, Math.PI),
         new THREE.MeshBasicMaterial({ color: 0x5c2218 })
       );
       smile.rotation.z = Math.PI;
-      smile.position.set(0, 1.39, 0.33);
+      smile.position.set(0, 1.45, 0.32);
       root.add(smile);
 
-      // Acessório específico de cada primo
       if (config.accessory === "crown") {
-        // Primo Lucas: coroa dourada e moletom azul
-        const crown = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.28, 0.24, 0.22, 8),
-          new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.65, roughness: 0.25 })
-        );
-        crown.position.y = 1.88;
-        root.add(crown);
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.6, roughness: 0.25 });
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.23, 0.16, 16), goldMat);
+        base.position.y = 1.9;
+        root.add(base);
+        for (let i = 0; i < 5; i++) {
+          const ang = (i / 5) * Math.PI * 2;
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.14, 8), goldMat);
+          spike.position.set(Math.cos(ang) * 0.22, 2.02, Math.sin(ang) * 0.22);
+          root.add(spike);
+        }
       } else if (config.accessory === "turban") {
-        // Prima Sofia: camiseta verde e turbante
-        const turban = new THREE.Mesh(
-          new THREE.SphereGeometry(0.39, 20, 20),
-          new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.7 })
-        );
-        turban.scale.set(1.05, 0.85, 1.05);
-        turban.position.set(0, 1.66, -0.02);
+        const turbanMat = new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.72 });
+        const turban = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 22), turbanMat);
+        turban.scale.set(1.04, 0.82, 1.04);
+        turban.position.set(0, 1.72, -0.02);
         root.add(turban);
 
-        const knot = new THREE.Mesh(
-          new THREE.SphereGeometry(0.13, 12, 12),
-          new THREE.MeshStandardMaterial({ color: 0xe76f51 })
-        );
-        knot.position.set(0, 1.82, 0.26);
-        root.add(knot);
+        const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24), new THREE.MeshStandardMaterial({ color: 0xe76f51 }));
+        wrap.rotation.x = Math.PI / 2 - 0.15;
+        wrap.position.set(0, 1.75, 0.02);
+        root.add(wrap);
       } else if (config.accessory === "cap") {
-        // Primo Rafa: boné e camisa vermelha
+        const capMat = new THREE.MeshStandardMaterial({ color: 0x1d3557, roughness: 0.65 });
         const capDome = new THREE.Mesh(
-          new THREE.SphereGeometry(0.37, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.55),
-          new THREE.MeshStandardMaterial({ color: 0x1d3557 })
+          new THREE.SphereGeometry(0.365, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.54),
+          capMat
         );
-        capDome.position.y = 1.54;
+        capDome.position.y = 1.6;
         root.add(capDome);
 
         const visor = new THREE.Mesh(
           new THREE.CylinderGeometry(0.34, 0.36, 0.04, 16, 1, false, -0.8, 1.6),
-          new THREE.MeshStandardMaterial({ color: 0x1d3557 })
+          capMat
         );
-        visor.position.set(0, 1.56, 0.24);
+        visor.position.set(0, 1.62, 0.24);
         root.add(visor);
       }
 
-      // Braço esquerdo e direito articulados
+      // Braços articulados com mãos arredondadas
       const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.48, 0.95, 0.1);
-      const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.68, 12), shirtMat);
-      leftArm.position.set(0, -0.22, 0.24);
+      leftArmPivot.position.set(-0.44, 0.96, 0.08);
+      const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.095, 0.64, 14), shirtMat);
+      leftArm.position.set(0, -0.2, 0.22);
       leftArm.rotation.x = 0.95;
-      leftArmPivot.add(leftArm);
+      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), skinMat);
+      leftHand.position.set(0, -0.4, 0.48);
+      leftArmPivot.add(leftArm, leftHand);
       root.add(leftArmPivot);
 
       const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.48, 0.95, 0.1);
-      const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.68, 12), shirtMat);
-      rightArm.position.set(0, -0.22, 0.24);
+      rightArmPivot.position.set(0.44, 0.96, 0.08);
+      const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.095, 0.64, 14), shirtMat);
+      rightArm.position.set(0, -0.2, 0.22);
       rightArm.rotation.x = 0.95;
-      rightArmPivot.add(rightArm);
+      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), skinMat);
+      rightHand.position.set(0, -0.4, 0.48);
+      rightArmPivot.add(rightArm, rightHand);
       root.add(rightArmPivot);
 
       // Leque de cartas 3D nas mãos do primo
@@ -1256,47 +1228,50 @@
         handFan,
         baseX: config.x,
         baseZ: config.z,
-        headWorldOffset: new THREE.Vector3(0, 2.25, 0)
+        headWorldOffset: new THREE.Vector3(0, 2.32, 0)
       };
     }
 
     function buildFirstPersonHandsAndHolder() {
       firstPersonHandsGroup = new THREE.Group();
-      firstPersonHandsGroup.position.set(0, 2.45, 3.15);
-      firstPersonHandsGroup.rotation.x = -0.52;
+      // Posicionado um pouco mais baixo para não cobrir o 4 Amarelo no centro da mesa
+      firstPersonHandsGroup.position.set(0, 2.15, 3.35);
+      firstPersonHandsGroup.rotation.x = -0.46;
 
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
       const sleeveMat = new THREE.MeshStandardMaterial({ color: 0xff6b00, roughness: 0.75 });
 
-      // Mão esquerda estilizada segurando o leque
-      const leftHand = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.44), skinMat);
-      leftHand.position.set(-0.72, -0.22, 0.25);
-      leftHand.rotation.z = 0.25;
+      // Mão esquerda arredondada (atrás/embaixo do leque)
+      const leftPalm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), skinMat);
+      leftPalm.scale.set(1.15, 0.65, 1.25);
+      leftPalm.position.set(-0.98, -0.34, 0.16);
+      leftPalm.rotation.z = 0.28;
 
-      const leftSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.75, 14), sleeveMat);
+      const leftSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.78, 16), sleeveMat);
       leftSleeve.rotation.x = Math.PI * 0.48;
-      leftSleeve.position.set(-0.82, -0.35, 0.75);
+      leftSleeve.position.set(-1.08, -0.46, 0.68);
 
-      // Mão direita estilizada
-      const rightHand = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.44), skinMat);
-      rightHand.position.set(0.72, -0.22, 0.25);
-      rightHand.rotation.z = -0.25;
+      // Mão direita arredondada
+      const rightPalm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), skinMat);
+      rightPalm.scale.set(1.15, 0.65, 1.25);
+      rightPalm.position.set(0.98, -0.34, 0.16);
+      rightPalm.rotation.z = -0.28;
 
-      const rightSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.75, 14), sleeveMat);
+      const rightSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.78, 16), sleeveMat);
       rightSleeve.rotation.x = Math.PI * 0.48;
-      rightSleeve.position.set(0.82, -0.35, 0.75);
+      rightSleeve.position.set(1.08, -0.46, 0.68);
 
-      firstPersonHandsGroup.add(leftHand, leftSleeve, rightHand, rightSleeve);
+      firstPersonHandsGroup.add(leftPalm, leftSleeve, rightPalm, rightSleeve);
 
       playerHandGroup = new THREE.Group();
-      playerHandGroup.position.set(0, 0.05, 0);
+      playerHandGroup.position.set(0, 0.04, 0);
       firstPersonHandsGroup.add(playerHandGroup);
 
       scene.add(firstPersonHandsGroup);
     }
 
     function make3DCardMesh(card, faceUp = true) {
-      const geo = new THREE.BoxGeometry(0.74, 0.018, 1.12);
+      const geo = new THREE.BoxGeometry(0.72, 0.016, 1.08);
       const topTex = faceUp ? createUnoCardTexture(card) : CARD_BACK_TEX;
       const sideMat = new THREE.MeshStandardMaterial({ color: 0xf4f6fb });
       const topMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.42 });
@@ -1360,7 +1335,6 @@
 
       raycaster.setFromCamera(mouse, camera);
 
-      // Clique nas cartas da sua mão 3D
       const cardHits = raycaster.intersectObjects(interactiveCardMeshes, false);
       if (cardHits.length > 0) {
         const data = cardHits[0].object.userData;
@@ -1375,16 +1349,12 @@
         }
       }
 
-      // Clique no monte 3D da mesa para comprar
       const deckHits = raycaster.intersectObjects(deckMeshGroup.children, true);
       if (deckHits.length > 0) {
         handleDrawAction(0);
       }
     }
 
-    /* ==========================================================
-       MOTOR DE REGRAS DO UNO (PRESERVANDO TODOS OS DADOS)
-    ========================================================== */
     const COLORS = ["red", "blue", "green", "yellow"];
     const COLOR_META = {
       red: { label: "VERMELHO", bg: "#e53935", fg: "#fff" },
@@ -1563,15 +1533,11 @@
       botsPaused = false;
       document.getElementById("btnPauseBots").textContent = "Pausar Primos";
 
-      // Recria os 3 primos 3D nos 3 lados opostos da mesa caso ainda não existam
       if (cousin3DObjects.length === 0) {
         cousin3DObjects = [
-          // Primo Lucas: à esquerda, com coroa e moletom azul
-          create3DCousinCharacter({ x: -3.25, z: -0.35, rotY: Math.PI / 2, skin: 0xf1c27d, shirt: 0x1e88e5, accessory: "crown" }),
-          // Prima Sofia: ao centro, com camiseta verde e turbante
-          create3DCousinCharacter({ x: 0, z: -2.85, rotY: 0, skin: 0x8d5524, shirt: 0x2dce89, accessory: "turban" }),
-          // Primo Rafa: à direita, com boné e camisa vermelha
-          create3DCousinCharacter({ x: 3.25, z: -0.35, rotY: -Math.PI / 2, skin: 0xe0ac69, shirt: 0xe53935, accessory: "cap" })
+          create3DCousinCharacter({ x: -3.25, z: -0.45, rotY: Math.PI / 2, skin: 0xf1c27d, shirt: 0x1e88e5, accessory: "crown" }),
+          create3DCousinCharacter({ x: 0, z: -2.95, rotY: 0, skin: 0x8d5524, shirt: 0x2dce89, accessory: "turban" }),
+          create3DCousinCharacter({ x: 3.25, z: -0.45, rotY: -Math.PI / 2, skin: 0xe0ac69, shirt: 0xe53935, accessory: "cap" })
         ];
       }
 
@@ -1596,7 +1562,6 @@
 
       for (const p of players) p.hand = drawFromDeck(7);
 
-      // Garante o '4' Amarelo como carta inicial para preservar a cena de referência
       let fourYellowIdx = state.deck.findIndex(c => c.color === "yellow" && c.value === "4");
       let firstCard;
       if (fourYellowIdx !== -1) {
@@ -1640,7 +1605,7 @@
     }
 
     function get3DPlayerOrigin(playerIndex) {
-      if (playerIndex === 0) return new THREE.Vector3(0, 2.5, 3.0);
+      if (playerIndex === 0) return new THREE.Vector3(0, 2.2, 3.1);
       const cObj = cousin3DObjects[playerIndex - 1];
       return cObj ? new THREE.Vector3(cObj.baseX * 0.72, 2.0, cObj.baseZ * 0.72) : new THREE.Vector3(0, 2, -2);
     }
@@ -1654,7 +1619,7 @@
       trigger3DArmReach(playerIndex);
       spawn3DFlight(
         get3DPlayerOrigin(playerIndex),
-        new THREE.Vector3(0.78, 1.62, -0.35),
+        new THREE.Vector3(0.78, 1.62, -0.45),
         { ...previewCard, color: previewCard.color === "wild" ? (chosenColor || "wild") : previewCard.color },
         true
       );
@@ -1755,14 +1720,14 @@
       if (state.pendingDraw > 0) {
         const count = state.pendingDraw;
         player.hand.push(...drawFromDeck(count));
-        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.35), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
+        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.45), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
         triggerMood(playerIndex, "angry", `COMPREI +${count}! 🤬`);
         setNotification(`${player.name} comprou +${count} cartas acumuladas.`);
         state.pendingDraw = 0;
         state.pendingDrawSource = null;
       } else {
         player.hand.push(...drawFromDeck(1));
-        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.35), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
+        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.45), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
         SFX.drawCard();
         setNotification(`${player.name} comprou 1 carta do monte.`);
       }
@@ -1802,13 +1767,10 @@
       }, rules.botDelayMs);
     }
 
-    /* ==========================================================
-       SINCRONIZAÇÃO DOS OBJETOS 3D COM OS DADOS DA PARTIDA
-    ========================================================== */
     function sync3DSceneAndHUD() {
       if (!state) return;
 
-      // 1. Monte de compra 3D
+      // 1. Monte 3D
       while (deckMeshGroup.children.length) deckMeshGroup.remove(deckMeshGroup.children[0]);
       const stackLayers = Math.min(Math.ceil(state.deck.length / 10), 9);
       for (let i = 0; i < Math.max(1, stackLayers); i++) {
@@ -1818,7 +1780,7 @@
         deckMeshGroup.add(cMesh);
       }
 
-      // 2. Pilha de descarte 3D (mostra últimas cartas empilhadas e a carta ativa no topo)
+      // 2. Descarte 3D
       while (discardMeshGroup.children.length) discardMeshGroup.remove(discardMeshGroup.children[0]);
       const recentDiscard = state.discard.slice(-6);
       recentDiscard.forEach((c, i) => {
@@ -1834,7 +1796,7 @@
         discardMeshGroup.add(cMesh);
       });
 
-      // 3. Cartas 3D nas mãos dos 3 primos
+      // 3. Cartas nas mãos dos primos
       cousin3DObjects.forEach((cObj, idx) => {
         const bot = state.players[idx + 1];
         while (cObj.handFan.children.length) cObj.handFan.remove(cObj.handFan.children[0]);
@@ -1844,16 +1806,15 @@
           cardBack.scale.set(0.55, 0.55, 0.55);
           cardBack.rotation.x = Math.PI * 0.44;
           const offset = count > 1 ? (i - (count - 1) / 2) * 0.09 : 0;
-          cardBack.position.set(offset, Math.abs(offset) * -0.08, i * 0.012);
-          cardBack.rotation.z = -offset * 0.7;
+          cardBack.position.set(offset, Math.abs(offset) * -0.06, i * 0.022);
+          cardBack.rotation.z = -offset * 0.6;
           cObj.handFan.add(cardBack);
         }
 
-        // Cor da camisa muda se irritado
         cObj.shirtMat.color.setHex(bot.mood === "angry" ? 0xff2a3c : cObj.originalShirtColor);
       });
 
-      // 4. Sua mão 3D em primeira pessoa
+      // 4. Sua mão 3D (com separação Z firme para nunca atravessar uma na outra!)
       while (playerHandGroup.children.length) playerHandGroup.remove(playerHandGroup.children[0]);
       interactiveCardMeshes = [];
 
@@ -1864,18 +1825,21 @@
       me.hand.forEach((card, i) => {
         const playable = isMyTurn && canPlayCard(card);
         const cMesh = make3DCardMesh(card, true);
-        cMesh.scale.set(0.84, 0.84, 0.84);
-        cMesh.rotation.x = Math.PI * 0.52;
+        cMesh.scale.set(0.76, 0.76, 0.76);
+        cMesh.rotation.x = Math.PI * 0.5;
 
-        const spread = total > 1 ? (i - (total - 1) / 2) * Math.min(0.32, 2.3 / total) : 0;
-        const arcY = -Math.abs(spread) * 0.09 + (playable ? 0.08 : 0);
-        cMesh.position.set(spread, arcY, i * 0.022);
-        cMesh.rotation.z = -spread * 0.24;
+        const spread = total > 1 ? (i - (total - 1) / 2) * Math.min(0.36, 2.5 / total) : 0;
+        const baseY = -Math.abs(spread) * 0.06 + (playable ? 0.05 : 0);
+        const baseZ = i * 0.038; // Separação limpa entre cartas
+
+        cMesh.position.set(spread, baseY, baseZ);
+        cMesh.rotation.z = -spread * 0.16;
 
         cMesh.userData = {
           cardId: card.id,
           card,
           playable,
+          baseY,
           label: `${card.customLabel || card.center} (${COLOR_META[card.color].label})`
         };
 
@@ -1883,7 +1847,7 @@
         interactiveCardMeshes.push(cMesh);
       });
 
-      // 5. Atualiza HUD entalhado e área inferior
+      // 5. HUD
       const currentPlayer = state.players[state.turnIndex];
       document.getElementById("hudTurn").textContent = state.winner ? `🏆 ${state.winner}` : currentPlayer.name;
 
@@ -1960,7 +1924,6 @@
       const dt = clock.getDelta();
       const elapsed = clock.getElapsedTime();
 
-      // Animação suave de respiração, alcance do braço e tremor de raiva dos primos 3D
       if (state) {
         cousin3DObjects.forEach((cObj, idx) => {
           const bot = state.players[idx + 1];
@@ -1981,14 +1944,13 @@
         });
       }
 
-      // Destaque ao passar o mouse nas cartas 3D da sua mão
+      // Eleva suavemente no eixo Y (sem mexer no Z para nunca atravessar outras cartas)
       interactiveCardMeshes.forEach(mesh => {
-        const targetLift = mesh.userData.cardId === hoveredCardId && mesh.userData.playable ? 0.22 : 0;
-        mesh.position.z += (targetLift - (mesh.userData.currentLift || 0)) * 0.2;
-        mesh.userData.currentLift = mesh.position.z;
+        const isHover = mesh.userData.cardId === hoveredCardId && mesh.userData.playable;
+        const targetY = (mesh.userData.baseY || 0) + (isHover ? 0.2 : 0);
+        mesh.position.y += (targetY - mesh.position.y) * 0.22;
       });
 
-      // Voo das cartas 3D
       for (let i = flying3DCards.length - 1; i >= 0; i--) {
         const f = flying3DCards[i];
         f.t += dt * 2.6;
@@ -2006,9 +1968,6 @@
       renderer.render(scene, camera);
     }
 
-    /* ==========================================================
-       EVENTOS DA UI & MODAL DE REGRAS
-    ========================================================== */
     function renderCustomCardsEditor() {
       const list = document.getElementById("customCardsList");
       list.innerHTML = "";
