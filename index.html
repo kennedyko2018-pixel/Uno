@@ -82,12 +82,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-pill {
       background: var(--accent);
       color: #0d0e12;
@@ -98,18 +93,8 @@
       border-radius: 999px;
       box-shadow: 0 0 16px var(--accent-glow);
     }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-title { font-weight: 800; font-size: 15px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       background: var(--bg-elevated);
@@ -120,18 +105,11 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-primary {
       background: linear-gradient(180deg, #ff7e1f, #e55b00);
@@ -141,7 +119,6 @@
       box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
     }
 
-    /* Alinhado à esquerda para não tampar a Prima Sofia no centro */
     .notification-banner {
       position: fixed;
       top: 72px;
@@ -179,7 +156,6 @@
       gap: 7px;
       font-size: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease;
       white-space: nowrap;
     }
 
@@ -208,10 +184,7 @@
       animation: popUp 0.22s ease-out;
     }
 
-    .bubble-3d.happy {
-      background: var(--accent);
-      color: #0d0e12;
-    }
+    .bubble-3d.happy { background: var(--accent); color: #0d0e12; }
 
     @keyframes popUp {
       from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.8); }
@@ -228,9 +201,7 @@
       border-radius: var(--radius-md);
       padding: 12px 16px;
       min-width: 210px;
-      box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.65),
-        inset 0 1px 2px rgba(255, 220, 180, 0.25);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 220, 180, 0.25);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -313,20 +284,12 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       cursor: pointer;
-      box-shadow:
-        0 10px 28px rgba(255, 107, 0, 0.55),
-        0 0 0 4px rgba(255, 107, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(255, 107, 0, 0.55), 0 0 0 4px rgba(255, 107, 0, 0.22);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-uno-3d:hover {
-      transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 14px 34px rgba(255, 107, 0, 0.75);
-    }
-
-    .btn-uno-3d.urgent {
-      animation: pulseUno 0.65s infinite alternate;
-    }
+    .btn-uno-3d:hover { transform: scale(1.06) translateY(-2px); }
+    .btn-uno-3d.urgent { animation: pulseUno 0.65s infinite alternate; }
 
     @keyframes pulseUno {
       from { transform: scale(1); }
@@ -335,7 +298,7 @@
 
     .card-hover-tooltip {
       position: fixed;
-      bottom: 205px;
+      bottom: 220px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 26;
@@ -925,11 +888,12 @@
       const container = document.getElementById("sceneContainer");
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x1f1813);
-      scene.fog = new THREE.FogExp2(0x1f1813, 0.028);
+      scene.fog = new THREE.FogExp2(0x1f1813, 0.026);
 
-      camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 60);
-      camera.position.set(0, 4.35, 5.45);
-      camera.lookAt(0, 1.35, -0.5);
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 60);
+      // Câmera em primeira pessoa sentada na mesa, com visão clara de todos os 3 primos e das cartas
+      camera.position.set(0, 3.85, 5.15);
+      camera.lookAt(0, 1.38, -0.55);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -941,18 +905,18 @@
       raycaster = new THREE.Raycaster();
       mouse = new THREE.Vector2();
 
-      const hemiLight = new THREE.HemisphereLight(0xfff3e0, 0x3d2a1f, 0.9);
+      const hemiLight = new THREE.HemisphereLight(0xfff3e0, 0x3d2a1f, 0.92);
       scene.add(hemiLight);
 
-      const windowSunLight = new THREE.DirectionalLight(0xffe8c6, 1.15);
+      const windowSunLight = new THREE.DirectionalLight(0xffe8c6, 1.1);
       windowSunLight.position.set(-4.5, 7.5, -5.5);
       windowSunLight.castShadow = true;
       windowSunLight.shadow.mapSize.width = 1024;
       windowSunLight.shadow.mapSize.height = 1024;
       scene.add(windowSunLight);
 
-      const warmLampLight = new THREE.PointLight(0xffa452, 0.78, 18);
-      warmLampLight.position.set(0, 5.4, 0.6);
+      const warmLampLight = new THREE.PointLight(0xffa452, 0.72, 18);
+      warmLampLight.position.set(0, 5.2, 0.5);
       scene.add(warmLampLight);
 
       buildGrandmaRoomEnvironment();
@@ -992,7 +956,6 @@
       rightWall.position.set(10, 5.5, 0);
       scene.add(rightWall);
 
-      // Janela com luz natural
       const windowFrame = new THREE.Mesh(
         new THREE.BoxGeometry(3.4, 3.2, 0.2),
         new THREE.MeshStandardMaterial({ color: 0x3d2719 })
@@ -1007,7 +970,6 @@
       windowGlass.position.set(-4.2, 4.4, -8.26);
       scene.add(windowGlass);
 
-      // Prateleira com itens de família
       const shelf = new THREE.Mesh(
         new THREE.BoxGeometry(3.8, 0.16, 0.65),
         new THREE.MeshStandardMaterial({ map: woodTex })
@@ -1040,31 +1002,32 @@
     function buildRusticTableAndProps() {
       const woodTex = createWoodTexture();
 
+      // Mesa proporcional: 5.4 de largura (x: -2.7 a +2.7) por 3.8 de profundidade (z: -2.3 a +1.5)
       const tableTop = new THREE.Mesh(
-        new THREE.BoxGeometry(7.6, 0.28, 5.2),
+        new THREE.BoxGeometry(5.4, 0.22, 3.8),
         new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72, metalness: 0.05 })
       );
-      tableTop.position.set(0, 1.35, -0.35);
+      tableTop.position.set(0, 1.35, -0.4);
       tableTop.receiveShadow = true;
       tableTop.castShadow = true;
       scene.add(tableTop);
 
-      const legGeo = new THREE.BoxGeometry(0.28, 1.35, 0.28);
+      const legGeo = new THREE.BoxGeometry(0.22, 1.35, 0.22);
       const legMat = new THREE.MeshStandardMaterial({ color: 0x3a2416 });
       [
-        [-3.4, 0.67, -2.55],
-        [3.4, 0.67, -2.55],
-        [-3.4, 0.67, 1.85],
-        [3.4, 0.67, 1.85]
+        [-2.35, 0.67, -2.0],
+        [2.35, 0.67, -2.0],
+        [-2.35, 0.67, 1.2],
+        [2.35, 0.67, 1.2]
       ].forEach(([x, y, z]) => {
         const leg = new THREE.Mesh(legGeo, legMat);
         leg.position.set(x, y, z);
         scene.add(leg);
       });
 
-      // Toalha de renda e jarra de água
+      // Toalha de renda e jarra de água proporcionais no canto superior esquerdo da mesa
       const doily = new THREE.Mesh(
-        new THREE.CircleGeometry(1.05, 32),
+        new THREE.CircleGeometry(0.68, 32),
         new THREE.MeshStandardMaterial({
           map: createLaceDoilyTexture(),
           transparent: true,
@@ -1072,206 +1035,246 @@
         })
       );
       doily.rotation.x = -Math.PI / 2;
-      doily.position.set(-2.35, 1.501, -1.7);
+      doily.position.set(-1.75, 1.462, -1.45);
       scene.add(doily);
 
+      const pitcherGroup = new THREE.Group();
+      pitcherGroup.position.set(-1.75, 1.46, -1.45);
+
       const pitcherGlass = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.24, 0.72, 20),
-        new THREE.MeshStandardMaterial({
-          color: 0xd8f3ff,
-          transparent: true,
-          opacity: 0.55,
-          roughness: 0.15
-        })
+        new THREE.CylinderGeometry(0.18, 0.16, 0.48, 20),
+        new THREE.MeshStandardMaterial({ color: 0xd8f3ff, transparent: true, opacity: 0.55, roughness: 0.15 })
       );
-      pitcherGlass.position.set(-2.35, 1.86, -1.7);
-      scene.add(pitcherGlass);
+      pitcherGlass.position.y = 0.24;
 
       const waterFill = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.25, 0.22, 0.48, 20),
-        new THREE.MeshStandardMaterial({
-          color: 0x56ccf2,
-          transparent: true,
-          opacity: 0.65
-        })
+        new THREE.CylinderGeometry(0.16, 0.145, 0.32, 20),
+        new THREE.MeshStandardMaterial({ color: 0x56ccf2, transparent: true, opacity: 0.65 })
       );
-      waterFill.position.set(-2.35, 1.74, -1.7);
-      scene.add(waterFill);
+      waterFill.position.y = 0.16;
 
+      const handle = new THREE.Mesh(
+        new THREE.TorusGeometry(0.11, 0.022, 8, 16, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xd8f3ff, transparent: true, opacity: 0.7 })
+      );
+      handle.rotation.z = -Math.PI / 2;
+      handle.position.set(0.17, 0.26, 0);
+
+      pitcherGroup.add(pitcherGlass, waterFill, handle);
+      scene.add(pitcherGroup);
+
+      // Monte de Compra e Descarte sobre o tampo (y = 1.47)
       deckMeshGroup = new THREE.Group();
-      deckMeshGroup.position.set(-0.78, 1.51, -0.45);
+      deckMeshGroup.position.set(-0.62, 1.47, -0.4);
       scene.add(deckMeshGroup);
 
       discardMeshGroup = new THREE.Group();
-      discardMeshGroup.position.set(0.78, 1.51, -0.45);
+      discardMeshGroup.position.set(0.62, 1.47, -0.4);
       scene.add(discardMeshGroup);
     }
 
     function create3DCousinCharacter(config) {
       const root = new THREE.Group();
-      root.position.set(config.x, 1.15, config.z);
+      // Posicionado no chão (y = 0) FORA da borda da mesa, sentado na cadeira
+      root.position.set(config.x, 0, config.z);
       root.rotation.y = config.rotY;
 
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.8 });
       const skinMat = new THREE.MeshStandardMaterial({ color: config.skin, roughness: 0.65 });
       const shirtMat = new THREE.MeshStandardMaterial({ color: config.shirt, roughness: 0.75 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x263245, roughness: 0.85 });
 
-      // Tronco com ombros arredondados e pescoço
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.48, 1.05, 20), shirtMat);
-      torso.position.y = 0.54;
+      // Cadeira de madeira
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.08, 0.72), chairMat);
+      seat.position.set(0, 0.82, -0.05);
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.92, 0.08), chairMat);
+      backrest.position.set(0, 1.32, -0.38);
+      root.add(seat, backrest);
+
+      [[-0.32, -0.34], [0.32, -0.34], [-0.32, 0.24], [0.32, 0.24]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.82, 0.07), chairMat);
+        leg.position.set(lx, 0.41, lz);
+        root.add(leg);
+      });
+
+      // Pernas sentadas (coxas sob a mesa)
+      [-0.16, 0.16].forEach(px => {
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.56, 12), pantsMat);
+        thigh.rotation.x = Math.PI / 2;
+        thigh.position.set(px, 0.94, 0.22);
+        root.add(thigh);
+      });
+
+      // Tronco proporcional (y = 0.92 até 1.72)
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.78, 18), shirtMat);
+      torso.position.set(0, 1.32, 0);
       torso.castShadow = true;
       root.add(torso);
 
-      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), shirtMat);
-      shoulders.scale.set(1.06, 0.52, 0.92);
-      shoulders.position.y = 1.02;
+      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.3, 18, 12), shirtMat);
+      shoulders.scale.set(1.12, 0.45, 0.85);
+      shoulders.position.set(0, 1.68, 0);
       root.add(shoulders);
 
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.24, 14), skinMat);
-      neck.position.y = 1.24;
+      // Pescoço e Cabeça proporcional
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.16, 12), skinMat);
+      neck.position.set(0, 1.82, 0);
       root.add(neck);
 
-      // Cabeça
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), skinMat);
-      head.position.y = 1.54;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 22, 22), skinMat);
+      head.position.set(0, 2.06, 0);
       head.castShadow = true;
       root.add(head);
 
       // Olhos e sorriso
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x161822 });
-      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeMat);
-      leftEye.position.set(-0.12, 1.58, 0.31);
-      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeMat);
-      rightEye.position.set(0.12, 1.58, 0.31);
+      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), eyeMat);
+      leftEye.position.set(-0.09, 2.09, 0.23);
+      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), eyeMat);
+      rightEye.position.set(0.09, 2.09, 0.23);
       root.add(leftEye, rightEye);
 
       const smile = new THREE.Mesh(
-        new THREE.TorusGeometry(0.085, 0.017, 8, 16, Math.PI),
+        new THREE.TorusGeometry(0.065, 0.013, 8, 16, Math.PI),
         new THREE.MeshBasicMaterial({ color: 0x5c2218 })
       );
       smile.rotation.z = Math.PI;
-      smile.position.set(0, 1.45, 0.32);
+      smile.position.set(0, 1.99, 0.24);
       root.add(smile);
 
+      // Acessório de cada primo
       if (config.accessory === "crown") {
         const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.6, roughness: 0.25 });
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.23, 0.16, 16), goldMat);
-        base.position.y = 1.9;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.17, 0.12, 14), goldMat);
+        base.position.y = 2.34;
         root.add(base);
         for (let i = 0; i < 5; i++) {
           const ang = (i / 5) * Math.PI * 2;
-          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.14, 8), goldMat);
-          spike.position.set(Math.cos(ang) * 0.22, 2.02, Math.sin(ang) * 0.22);
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.11, 8), goldMat);
+          spike.position.set(Math.cos(ang) * 0.16, 2.43, Math.sin(ang) * 0.16);
           root.add(spike);
         }
       } else if (config.accessory === "turban") {
-        const turbanMat = new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.72 });
-        const turban = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 22), turbanMat);
+        const turban = new THREE.Mesh(
+          new THREE.SphereGeometry(0.285, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.72 })
+        );
         turban.scale.set(1.04, 0.82, 1.04);
-        turban.position.set(0, 1.72, -0.02);
+        turban.position.set(0, 2.2, -0.02);
         root.add(turban);
 
-        const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24), new THREE.MeshStandardMaterial({ color: 0xe76f51 }));
+        const wrap = new THREE.Mesh(
+          new THREE.TorusGeometry(0.24, 0.045, 10, 22),
+          new THREE.MeshStandardMaterial({ color: 0xe76f51 })
+        );
         wrap.rotation.x = Math.PI / 2 - 0.15;
-        wrap.position.set(0, 1.75, 0.02);
+        wrap.position.set(0, 2.22, 0.02);
         root.add(wrap);
       } else if (config.accessory === "cap") {
         const capMat = new THREE.MeshStandardMaterial({ color: 0x1d3557, roughness: 0.65 });
         const capDome = new THREE.Mesh(
-          new THREE.SphereGeometry(0.365, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.54),
+          new THREE.SphereGeometry(0.275, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.54),
           capMat
         );
-        capDome.position.y = 1.6;
+        capDome.position.y = 2.11;
         root.add(capDome);
 
         const visor = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.34, 0.36, 0.04, 16, 1, false, -0.8, 1.6),
+          new THREE.CylinderGeometry(0.25, 0.27, 0.032, 16, 1, false, -0.8, 1.6),
           capMat
         );
-        visor.position.set(0, 1.62, 0.24);
+        visor.position.set(0, 2.12, 0.18);
         root.add(visor);
       }
 
-      // Braços articulados com mãos arredondadas
+      // Braço Esquerdo articulado (ombro -> cotovelo -> antebraço -> mão acima da mesa)
       const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.44, 0.96, 0.08);
-      const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.095, 0.64, 14), shirtMat);
-      leftArm.position.set(0, -0.2, 0.22);
-      leftArm.rotation.x = 0.95;
-      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), skinMat);
-      leftHand.position.set(0, -0.4, 0.48);
-      leftArmPivot.add(leftArm, leftHand);
+      leftArmPivot.position.set(-0.33, 1.62, 0.02);
+      const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.36, 12), shirtMat);
+      lUpper.position.set(-0.04, -0.15, 0.08);
+      lUpper.rotation.x = 0.45;
+      const lFore = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.058, 0.34, 12), shirtMat);
+      lFore.position.set(0.06, -0.16, 0.3);
+      lFore.rotation.x = 1.25;
+      lFore.rotation.z = -0.35;
+      const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), skinMat);
+      lHand.position.set(0.15, -0.1, 0.45);
+      leftArmPivot.add(lUpper, lFore, lHand);
       root.add(leftArmPivot);
 
+      // Braço Direito articulado
       const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.44, 0.96, 0.08);
-      const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.095, 0.64, 14), shirtMat);
-      rightArm.position.set(0, -0.2, 0.22);
-      rightArm.rotation.x = 0.95;
-      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), skinMat);
-      rightHand.position.set(0, -0.4, 0.48);
-      rightArmPivot.add(rightArm, rightHand);
+      rightArmPivot.position.set(0.33, 1.62, 0.02);
+      const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.36, 12), shirtMat);
+      rUpper.position.set(0.04, -0.15, 0.08);
+      rUpper.rotation.x = 0.45;
+      const rFore = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.058, 0.34, 12), shirtMat);
+      rFore.position.set(-0.06, -0.16, 0.3);
+      rFore.rotation.x = 1.25;
+      rFore.rotation.z = 0.35;
+      const rHand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), skinMat);
+      rHand.position.set(-0.15, -0.1, 0.45);
+      rightArmPivot.add(rUpper, rFore, rHand);
       root.add(rightArmPivot);
 
-      // Leque de cartas 3D nas mãos do primo
+      // Leque de cartas nas mãos do primo (y = 1.56, sempre acima do tampo da mesa em 1.46)
       const handFan = new THREE.Group();
-      handFan.position.set(0, 0.72, 0.64);
+      handFan.position.set(0, 1.58, 0.52);
       root.add(handFan);
 
       scene.add(root);
 
       return {
         root,
-        torso,
         shirtMat,
         originalShirtColor: config.shirt,
         rightArmPivot,
         handFan,
         baseX: config.x,
         baseZ: config.z,
-        headWorldOffset: new THREE.Vector3(0, 2.32, 0)
+        headWorldOffset: new THREE.Vector3(0, 2.65, 0)
       };
     }
 
     function buildFirstPersonHandsAndHolder() {
       firstPersonHandsGroup = new THREE.Group();
-      // Posicionado um pouco mais baixo para não cobrir o 4 Amarelo no centro da mesa
-      firstPersonHandsGroup.position.set(0, 2.15, 3.35);
-      firstPersonHandsGroup.rotation.x = -0.46;
+      // Bem enquadrado na base da tela, sem cortar cartas e sem tampar o centro da mesa
+      firstPersonHandsGroup.position.set(0, 2.02, 3.18);
+      firstPersonHandsGroup.rotation.x = -0.44;
 
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
       const sleeveMat = new THREE.MeshStandardMaterial({ color: 0xff6b00, roughness: 0.75 });
 
-      // Mão esquerda arredondada (atrás/embaixo do leque)
-      const leftPalm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), skinMat);
-      leftPalm.scale.set(1.15, 0.65, 1.25);
-      leftPalm.position.set(-0.98, -0.34, 0.16);
-      leftPalm.rotation.z = 0.28;
+      const leftPalm = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
+      leftPalm.scale.set(1.1, 0.6, 1.2);
+      leftPalm.position.set(-0.88, -0.26, 0.14);
+      leftPalm.rotation.z = 0.25;
 
-      const leftSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.78, 16), sleeveMat);
+      const leftSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.72, 16), sleeveMat);
       leftSleeve.rotation.x = Math.PI * 0.48;
-      leftSleeve.position.set(-1.08, -0.46, 0.68);
+      leftSleeve.position.set(-0.98, -0.38, 0.62);
 
-      // Mão direita arredondada
-      const rightPalm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), skinMat);
-      rightPalm.scale.set(1.15, 0.65, 1.25);
-      rightPalm.position.set(0.98, -0.34, 0.16);
-      rightPalm.rotation.z = -0.28;
+      const rightPalm = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
+      rightPalm.scale.set(1.1, 0.6, 1.2);
+      rightPalm.position.set(0.88, -0.26, 0.14);
+      rightPalm.rotation.z = -0.25;
 
-      const rightSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.78, 16), sleeveMat);
+      const rightSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.72, 16), sleeveMat);
       rightSleeve.rotation.x = Math.PI * 0.48;
-      rightSleeve.position.set(1.08, -0.46, 0.68);
+      rightSleeve.position.set(0.98, -0.38, 0.62);
 
       firstPersonHandsGroup.add(leftPalm, leftSleeve, rightPalm, rightSleeve);
 
       playerHandGroup = new THREE.Group();
-      playerHandGroup.position.set(0, 0.04, 0);
+      playerHandGroup.position.set(0, 0.06, 0);
       firstPersonHandsGroup.add(playerHandGroup);
 
       scene.add(firstPersonHandsGroup);
     }
 
     function make3DCardMesh(card, faceUp = true) {
-      const geo = new THREE.BoxGeometry(0.72, 0.016, 1.08);
+      // Tamanho realista da carta na mesa (0.56 x 0.84)
+      const geo = new THREE.BoxGeometry(0.56, 0.014, 0.84);
       const topTex = faceUp ? createUnoCardTexture(card) : CARD_BACK_TEX;
       const sideMat = new THREE.MeshStandardMaterial({ color: 0xf4f6fb });
       const topMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.42 });
@@ -1534,10 +1537,11 @@
       document.getElementById("btnPauseBots").textContent = "Pausar Primos";
 
       if (cousin3DObjects.length === 0) {
+        // Todos sentados FORA das bordas da mesa (x = ±3.35, z = -2.95)
         cousin3DObjects = [
-          create3DCousinCharacter({ x: -3.25, z: -0.45, rotY: Math.PI / 2, skin: 0xf1c27d, shirt: 0x1e88e5, accessory: "crown" }),
+          create3DCousinCharacter({ x: -3.35, z: -0.4, rotY: Math.PI / 2, skin: 0xf1c27d, shirt: 0x1e88e5, accessory: "crown" }),
           create3DCousinCharacter({ x: 0, z: -2.95, rotY: 0, skin: 0x8d5524, shirt: 0x2dce89, accessory: "turban" }),
-          create3DCousinCharacter({ x: 3.25, z: -0.45, rotY: -Math.PI / 2, skin: 0xe0ac69, shirt: 0xe53935, accessory: "cap" })
+          create3DCousinCharacter({ x: 3.35, z: -0.4, rotY: -Math.PI / 2, skin: 0xe0ac69, shirt: 0xe53935, accessory: "cap" })
         ];
       }
 
@@ -1605,9 +1609,9 @@
     }
 
     function get3DPlayerOrigin(playerIndex) {
-      if (playerIndex === 0) return new THREE.Vector3(0, 2.2, 3.1);
+      if (playerIndex === 0) return new THREE.Vector3(0, 2.05, 3.0);
       const cObj = cousin3DObjects[playerIndex - 1];
-      return cObj ? new THREE.Vector3(cObj.baseX * 0.72, 2.0, cObj.baseZ * 0.72) : new THREE.Vector3(0, 2, -2);
+      return cObj ? new THREE.Vector3(cObj.baseX * 0.78, 1.65, cObj.baseZ * 0.78) : new THREE.Vector3(0, 1.8, -2);
     }
 
     function playCard(playerIndex, cardId, chosenColor = null) {
@@ -1619,7 +1623,7 @@
       trigger3DArmReach(playerIndex);
       spawn3DFlight(
         get3DPlayerOrigin(playerIndex),
-        new THREE.Vector3(0.78, 1.62, -0.45),
+        new THREE.Vector3(0.62, 1.56, -0.4),
         { ...previewCard, color: previewCard.color === "wild" ? (chosenColor || "wild") : previewCard.color },
         true
       );
@@ -1720,14 +1724,14 @@
       if (state.pendingDraw > 0) {
         const count = state.pendingDraw;
         player.hand.push(...drawFromDeck(count));
-        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.45), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
+        spawn3DFlight(new THREE.Vector3(-0.62, 1.58, -0.4), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
         triggerMood(playerIndex, "angry", `COMPREI +${count}! 🤬`);
         setNotification(`${player.name} comprou +${count} cartas acumuladas.`);
         state.pendingDraw = 0;
         state.pendingDrawSource = null;
       } else {
         player.hand.push(...drawFromDeck(1));
-        spawn3DFlight(new THREE.Vector3(-0.78, 1.65, -0.45), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
+        spawn3DFlight(new THREE.Vector3(-0.62, 1.58, -0.4), get3DPlayerOrigin(playerIndex), { color: "wild", center: "", corner: "" }, false);
         SFX.drawCard();
         setNotification(`${player.name} comprou 1 carta do monte.`);
       }
@@ -1775,7 +1779,7 @@
       const stackLayers = Math.min(Math.ceil(state.deck.length / 10), 9);
       for (let i = 0; i < Math.max(1, stackLayers); i++) {
         const cMesh = make3DCardMesh({ color: "wild", center: "", corner: "" }, false);
-        cMesh.position.y = i * 0.022;
+        cMesh.position.y = i * 0.018;
         cMesh.rotation.y = (i % 2 === 0 ? 0.02 : -0.02);
         deckMeshGroup.add(cMesh);
       }
@@ -1788,33 +1792,33 @@
         const displayCard = isTop && c.color === "wild" ? { ...c, color: state.activeColor } : c;
         const cMesh = make3DCardMesh(displayCard, true);
         cMesh.position.set(
-          Math.sin(i * 1.7) * 0.08,
-          i * 0.024,
-          Math.cos(i * 1.3) * 0.08
+          Math.sin(i * 1.7) * 0.06,
+          i * 0.02,
+          Math.cos(i * 1.3) * 0.06
         );
         cMesh.rotation.y = c.tiltAngle || 0;
         discardMeshGroup.add(cMesh);
       });
 
-      // 3. Cartas nas mãos dos primos
+      // 3. Cartas nas mãos dos primos (proporcionais)
       cousin3DObjects.forEach((cObj, idx) => {
         const bot = state.players[idx + 1];
         while (cObj.handFan.children.length) cObj.handFan.remove(cObj.handFan.children[0]);
         const count = Math.min(bot.hand.length, 9);
         for (let i = 0; i < count; i++) {
           const cardBack = make3DCardMesh({ color: "wild", center: "", corner: "" }, false);
-          cardBack.scale.set(0.55, 0.55, 0.55);
-          cardBack.rotation.x = Math.PI * 0.44;
-          const offset = count > 1 ? (i - (count - 1) / 2) * 0.09 : 0;
-          cardBack.position.set(offset, Math.abs(offset) * -0.06, i * 0.022);
-          cardBack.rotation.z = -offset * 0.6;
+          cardBack.scale.set(0.54, 0.54, 0.54);
+          cardBack.rotation.x = Math.PI * 0.45;
+          const offset = count > 1 ? (i - (count - 1) / 2) * 0.068 : 0;
+          cardBack.position.set(offset, Math.abs(offset) * -0.05, i * 0.018);
+          cardBack.rotation.z = -offset * 0.65;
           cObj.handFan.add(cardBack);
         }
 
         cObj.shirtMat.color.setHex(bot.mood === "angry" ? 0xff2a3c : cObj.originalShirtColor);
       });
 
-      // 4. Sua mão 3D (com separação Z firme para nunca atravessar uma na outra!)
+      // 4. Sua mão 3D na base da tela
       while (playerHandGroup.children.length) playerHandGroup.remove(playerHandGroup.children[0]);
       interactiveCardMeshes = [];
 
@@ -1825,12 +1829,12 @@
       me.hand.forEach((card, i) => {
         const playable = isMyTurn && canPlayCard(card);
         const cMesh = make3DCardMesh(card, true);
-        cMesh.scale.set(0.76, 0.76, 0.76);
+        cMesh.scale.set(0.95, 0.95, 0.95);
         cMesh.rotation.x = Math.PI * 0.5;
 
-        const spread = total > 1 ? (i - (total - 1) / 2) * Math.min(0.36, 2.5 / total) : 0;
-        const baseY = -Math.abs(spread) * 0.06 + (playable ? 0.05 : 0);
-        const baseZ = i * 0.038; // Separação limpa entre cartas
+        const spread = total > 1 ? (i - (total - 1) / 2) * Math.min(0.32, 2.2 / total) : 0;
+        const baseY = -Math.abs(spread) * 0.06 + (playable ? 0.04 : 0);
+        const baseZ = i * 0.036;
 
         cMesh.position.set(spread, baseY, baseZ);
         cMesh.rotation.z = -spread * 0.16;
@@ -1930,24 +1934,23 @@
           if (!bot) return;
 
           if (bot.mood === "angry") {
-            cObj.root.position.x = cObj.baseX + Math.sin(elapsed * 42) * 0.06;
+            cObj.root.position.x = cObj.baseX + Math.sin(elapsed * 42) * 0.05;
           } else {
             cObj.root.position.x = cObj.baseX;
           }
 
           if (cObj.reachTimer && cObj.reachTimer > 0) {
             cObj.reachTimer -= dt;
-            cObj.rightArmPivot.rotation.x = -0.65;
+            cObj.rightArmPivot.rotation.x = -0.55;
           } else {
-            cObj.rightArmPivot.rotation.x = Math.sin(elapsed * 2 + idx) * 0.05;
+            cObj.rightArmPivot.rotation.x = Math.sin(elapsed * 2 + idx) * 0.04;
           }
         });
       }
 
-      // Eleva suavemente no eixo Y (sem mexer no Z para nunca atravessar outras cartas)
       interactiveCardMeshes.forEach(mesh => {
         const isHover = mesh.userData.cardId === hoveredCardId && mesh.userData.playable;
-        const targetY = (mesh.userData.baseY || 0) + (isHover ? 0.2 : 0);
+        const targetY = (mesh.userData.baseY || 0) + (isHover ? 0.18 : 0);
         mesh.position.y += (targetY - mesh.position.y) * 0.22;
       });
 
@@ -1959,7 +1962,7 @@
           flying3DCards.splice(i, 1);
         } else {
           f.mesh.position.lerpVectors(f.start, f.end, f.t);
-          f.mesh.position.y += Math.sin(f.t * Math.PI) * 0.65;
+          f.mesh.position.y += Math.sin(f.t * Math.PI) * 0.55;
           f.mesh.rotation.y += dt * 7;
         }
       }
